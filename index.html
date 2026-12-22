@@ -2,299 +2,130 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10143b">
-<title>陈霄牛逼！像素圣诞冒险世界</title>
+<title>爱心圣诞夜 🎄</title>
 <style>
-:root{--ink:#11143b;--cream:#fff2a6;--pink:#ff4f87;--mint:#55f0bd;--cyan:#55d9ff}
+:root{--night:#10143b;--pink:#ff4f87;--yellow:#ffe66d;--mint:#51f5bd;--blue:#51cfff}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ink);color:white;font-family:"Courier New",monospace;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button{font:700 13px "Courier New",monospace;border:0;border-bottom:4px solid #b77d31;background:#ffe66d;color:#17143c;padding:10px 13px;min-height:42px;box-shadow:3px 3px 0 #070b25;touch-action:manipulation}
-button:active{transform:translate(2px,3px);border-bottom-width:1px;box-shadow:1px 1px 0 #070b25}
-button.alt{background:#5af0bf;border-bottom-color:#169879}
-button.pink{background:#ff77a6;border-bottom-color:#b42d68}
-.app{height:100svh;min-height:550px;display:flex;flex-direction:column;position:relative;overflow:hidden;background:linear-gradient(#141947 0%,#25265c 64%,#d5edff 64%,#a9d8f5 100%);isolation:isolate}
-.top{z-index:10;text-align:center;padding:calc(10px + env(safe-area-inset-top)) 12px 6px;text-shadow:3px 3px #e83d7c}
-.kicker{font-size:9px;letter-spacing:3px;color:#8fffe0}
-h1{margin:4px 0 2px;font-size:clamp(23px,7vw,34px);color:#fff1a6}
-.sub{font-size:10px;color:#d3dcff;letter-spacing:1px}
-.scene{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:pan-y}
-.sky-stars,.moon,.pixel-cloud,.mountain,.snowfield,.snowfall{pointer-events:none}.sky-stars{position:absolute;inset:0 0 34% 0;background-image:radial-gradient(#fff 1.5px,transparent 2px),radial-gradient(#ffe66d 1px,transparent 2px);background-size:71px 69px,103px 97px;background-position:10px 12px,33px 20px;animation:twinkle 2s steps(2,end) infinite alternate}
-@keyframes twinkle{to{opacity:.45}}
-.moon{position:absolute;right:12%;top:7%;width:38px;height:38px;background:#ffe66d;box-shadow:0 0 0 7px #ffe66d22,0 0 30px #ffe66d99;clip-path:polygon(25% 0,100% 0,100% 75%,75% 75%,75% 100%,0 100%,0 25%,25% 25%)}
-.mountain{position:absolute;bottom:35%;width:0;height:0;border-left:100px solid transparent;border-right:100px solid transparent;border-bottom:125px solid #34366e;opacity:.9}
-.mountain.m1{left:-70px}.mountain.m2{right:-65px;border-bottom-color:#41447e}
-.snowfield{position:absolute;bottom:0;left:0;width:100%;height:36%;background:repeating-linear-gradient(90deg,#effaff 0 22px,#d8f1ff 22px 44px);border-top:6px solid #fff;box-shadow:inset 0 8px #c0e7ff}
-.snowfall{position:absolute;inset:0;pointer-events:none;z-index:8;overflow:hidden}
-.flake{position:absolute;top:-18px;color:#fff;text-shadow:0 0 6px #9beaff;animation:fall linear infinite}
-@keyframes fall{to{transform:translate(24px,110vh) rotate(300deg)}}
-.pixel-cloud{position:absolute;top:19%;left:-20%;width:70px;height:19px;background:#8d9dd7;box-shadow:13px -10px #8d9dd7,35px -8px #8d9dd7,48px 0 #8d9dd7;opacity:.55;animation:cloud 28s linear infinite}
-@keyframes cloud{to{left:120%}}
-.building{pointer-events:auto;position:absolute;touch-action:manipulation;bottom:34%;cursor:pointer;filter:drop-shadow(4px 5px 0 #17183f);z-index:3;transition:transform .15s}
-.building:active,.tree-hit:active,.character:active{transform:translateY(-5px)}
-.house{left:4%;width:94px;height:82px;background:#e95d78;border:5px solid #702e64}
-.house:before{content:"";position:absolute;left:-11px;top:-35px;width:0;height:0;border-left:52px solid transparent;border-right:52px solid transparent;border-bottom:40px solid #ffe66d;filter:drop-shadow(0 -4px #fff)}
-.house .door{position:absolute;bottom:0;left:33px;width:23px;height:39px;background:#79417a;border:4px solid #ffd47a}
-.house .window{position:absolute;top:18px;width:19px;height:19px;background:#fff19b;border:4px solid #a43d70;box-shadow:0 0 12px #ffe66d}
-.house .w1{left:7px}.house .w2{right:7px}
-.shop{right:3%;width:100px;height:73px;background:#48b9a0;border:5px solid #175c69}
-.shop:before{content:"";position:absolute;left:-7px;top:-27px;width:100px;height:27px;background:repeating-linear-gradient(90deg,#ff638b 0 16px,#fff1a6 16px 32px);border:4px solid #175c69}
-.shop:after{content:"礼物屋";position:absolute;top:12px;left:18px;color:#fff1a6;font-weight:bold;font-size:12px;text-shadow:2px 2px #175c69}
-.shop .door{position:absolute;bottom:0;left:37px;width:24px;height:36px;background:#276a78;border:4px solid #fff1a6}
-.lamp{position:absolute;bottom:34%;left:27%;width:8px;height:92px;background:#34365d;z-index:2}
-.lamp:before{content:"";position:absolute;top:-8px;left:-13px;width:32px;height:20px;background:#ffe66d;border:4px solid #fff5a5;box-shadow:0 0 18px #ffe66d;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
-.lamp:after{content:"";position:absolute;bottom:0;left:-7px;width:22px;height:7px;background:#34365d}
-.tree-hit{pointer-events:auto;position:absolute;touch-action:manipulation;bottom:34%;left:50%;transform:translateX(-50%);width:150px;height:220px;z-index:4;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;filter:drop-shadow(4px 5px 0 #172044)}
-.tree-hit:active{transform:translateX(-50%) translateY(-5px)}
-.tree-star{font-size:32px;line-height:1;color:#ffe66d;text-shadow:0 0 8px #fff,0 0 20px #ffe66d;animation:blink .65s steps(2,end) infinite}
-@keyframes blink{50%{filter:brightness(1.8);transform:scale(1.15)}}
-.leaf{height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid var(--c);margin-top:-3px}
-.l1{--w:34px;--h:48px;--c:#54f0ae}.l2{--w:54px;--h:57px;--c:#27ce91}.l3{--w:76px;--h:62px;--c:#159b75}.l4{--w:95px;--h:60px;--c:#087858}
-.trunk{width:24px;height:27px;background:repeating-linear-gradient(90deg,#9a5239 0 8px,#d47b49 8px 14px);border:3px solid #61334b}
-.bauble{position:absolute;width:12px;height:12px;border:3px solid #fff8;z-index:5;box-shadow:0 0 8px currentColor;animation:blink 1s steps(2,end) infinite}
-.b1{top:43%;left:32%;background:#ff5489}.b2{top:57%;right:28%;background:#ffe66d;animation-delay:.3s}.b3{top:71%;left:42%;background:#55d9ff;animation-delay:.6s}
-.character{pointer-events:auto;position:absolute;touch-action:manipulation;z-index:6;cursor:pointer;image-rendering:pixelated;transition:transform .15s}
-.snowman{left:17%;bottom:34%;width:43px;height:64px}
-.snowman .body{position:absolute;bottom:0;left:3px;width:38px;height:38px;border-radius:0;background:#fff;border:4px solid #8bbce2;box-shadow:inset -6px -5px #c3e8ff}
-.snowman .head{position:absolute;top:0;left:8px;width:28px;height:27px;background:#fff;border:4px solid #8bbce2;box-shadow:inset -4px -3px #c3e8ff}
-.snowman .head:before{content:"";position:absolute;left:6px;top:9px;width:4px;height:4px;background:#18204c;box-shadow:10px 0 #18204c,5px 7px #ff9b35,0 15px #ff4f87,10px 15px #ff4f87}
-.snowman .hat{position:absolute;z-index:2;top:-8px;left:5px;width:32px;height:10px;background:#ff4f87;border:3px solid #8a326c;box-shadow:0 -9px 0 -2px #ff4f87}
-.santa{right:20%;bottom:34%;width:44px;height:75px;animation:santaWalk 2.8s ease-in-out infinite}
-@keyframes santaWalk{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.santa .head{position:absolute;top:0;left:8px;width:28px;height:27px;background:#ffd1a8;border:4px solid #8c4261}
-.santa .head:before{content:"";position:absolute;top:9px;left:5px;width:4px;height:4px;background:#18204c;box-shadow:10px 0 #18204c}
-.santa .beard{position:absolute;top:19px;left:6px;width:32px;height:17px;background:#fff;border:3px solid #b8c9e8;clip-path:polygon(0 0,100% 0,85% 75%,50% 100%,15% 75%)}
-.santa .hat{position:absolute;top:-9px;left:5px;width:32px;height:12px;background:#ff4f87;border:3px solid #8c4261}
-.santa .hat:after{content:"";position:absolute;right:-8px;top:-5px;width:8px;height:8px;background:#fff;border-radius:0}
-.santa .coat{position:absolute;bottom:0;left:5px;width:34px;height:36px;background:#ed3e6b;border:4px solid #8c315b;box-shadow:inset 12px 0 #fff,inset 16px 0 #ed3e6b}
-.gifts{pointer-events:auto;position:absolute;bottom:34%;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:7}
-.gift{pointer-events:auto;width:29px;touch-action:manipulation;height:27px;border:3px solid #fff8;box-shadow:3px 3px #172044;cursor:pointer;position:relative;animation:giftHop 1.3s steps(2,end) infinite}
-.gift:before{content:"";position:absolute;left:10px;top:-3px;width:5px;height:27px;background:#ffe66d}
-.gift:after{content:"";position:absolute;left:4px;top:-9px;width:13px;height:7px;border:3px solid #ffe66d}
-.gift.g1{background:#ff4f87}.gift.g2{background:#55d9ff;animation-delay:.3s}.gift.g3{background:#a66bff;animation-delay:.6s}
-@keyframes giftHop{50%{transform:translateY(-6px)}}
-.firework{position:absolute;z-index:9;pointer-events:none;font-size:22px;animation:boom 1s ease-out forwards}
-@keyframes boom{0%{opacity:0;transform:scale(.2)}20%{opacity:1}100%{opacity:0;transform:scale(2.8) translateY(-35px)}}
-.panel{z-index:12;background:#171a49;border-top:4px solid #6b73bd;padding:9px 10px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -5px 0 #0b1034}
-.panel-title{font-size:10px;color:#9fffe0;text-align:center;letter-spacing:2px;margin-bottom:8px}
-.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.actions button{padding:8px 3px;font-size:11px;min-width:0}
-.toast{position:absolute;z-index:20;left:50%;top:43%;transform:translate(-50%,-50%) scale(.85);opacity:0;pointer-events:none;background:#fff1a6;color:#17143c;border:4px solid #ff4f87;box-shadow:6px 6px #070b25;padding:14px 16px;text-align:center;font-weight:bold;font-size:14px;line-height:1.6;min-width:190px;max-width:86%;transition:.18s}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:"Courier New",monospace;color:#fff;background:#10143b}
+.scene{height:100svh;min-height:560px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 14px calc(24px + env(safe-area-inset-bottom));isolation:isolate;background:radial-gradient(ellipse at 50% 43%,#344b86 0%,transparent 46%),radial-gradient(ellipse at 12% 32%,#7b477c55 0%,transparent 38%),radial-gradient(ellipse at 88% 38%,#276f8266 0%,transparent 40%),linear-gradient(180deg,#101536 0%,#202b5d 55%,#394c7a 78%,#d7efff 78%,#f5fbff 100%)}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1.4px,transparent 1.8px),radial-gradient(#ffe66d 1px,transparent 1.5px),radial-gradient(#51cfff 1px,transparent 1.5px);background-size:97px 91px,137px 127px,173px 149px;background-position:8px 12px,42px 31px,75px 63px;animation:starDrift 16s linear infinite;opacity:.8}
+@keyframes starDrift{to{background-position:105px 103px,179px 158px,248px 212px}}
+.aurora{position:absolute;z-index:0;pointer-events:none;left:-20%;width:140%;height:24%;border-radius:50%;filter:blur(22px);opacity:.24;transform:rotate(-9deg)}
+.aurora-one{top:16%;background:linear-gradient(90deg,transparent,#5cf5cb,#7c9cff,transparent);animation:auroraMove 12s ease-in-out infinite alternate}
+.aurora-two{top:29%;background:linear-gradient(90deg,transparent,#ff76b8,#6de5ff,transparent);opacity:.13;animation:auroraMove 16s ease-in-out infinite alternate-reverse}
+@keyframes auroraMove{to{transform:translateX(8%) rotate(7deg) scaleY(1.25)}}
+.distant-hills{position:absolute;z-index:0;pointer-events:none;bottom:18%;left:-8%;width:116%;height:19%;background:#192b55;clip-path:polygon(0 66%,12% 32%,22% 63%,34% 18%,46% 66%,59% 30%,70% 66%,82% 20%,92% 58%,100% 36%,100% 100%,0 100%);opacity:.8}
+.moon{position:absolute;right:12%;top:10%;width:48px;height:48px;background:#ffe66d;box-shadow:0 0 0 7px #ffe66d22,0 0 35px #ffe66d99;clip-path:polygon(25% 0,100% 0,100% 75%,75% 75%,75% 100%,0 100%,0 25%,25% 25%);animation:moonBob 3s ease-in-out infinite}
+@keyframes moonBob{50%{transform:translateY(-7px)}}
+.snow{position:absolute;inset:-20px 0 0;pointer-events:none;z-index:4}
+.flake{position:absolute;top:-20px;color:#fff;font-size:12px;text-shadow:0 0 8px #9beaff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(25px,110vh,0) rotate(360deg)}}
+.header{z-index:5;text-align:center;margin:4px 0 10px;text-shadow:3px 3px 0 #e83d7c}
+.kicker{font-size:10px;letter-spacing:4px;color:#8fffe0;margin-bottom:7px}
+h1{font-size:clamp(27px,8vw,39px);line-height:1;margin:0;color:#fff1a6;letter-spacing:2px}
+.subtitle{font-size:11px;color:#c8d5ff;margin-top:9px;letter-spacing:1px}
+.scene-art{position:relative;z-index:2;width:min(96vw,620px);height:min(58vh,460px);min-height:330px;display:flex;align-items:flex-end;justify-content:center}
+.tree-wrap{z-index:2;position:relative;width:min(100%,390px);height:100%;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;touch-action:manipulation;filter:drop-shadow(0 10px 0 #080d2b)}
+.tree{position:relative;width: min(76vw,300px);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;animation:treeSway 4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes treeSway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+.star-top{font-size:42px;line-height:1;z-index:3;color:#ffe66d;text-shadow:0 0 5px #fff,0 0 18px #ffe66d;animation:starPulse .8s steps(2,end) infinite}
+@keyframes starPulse{50%{transform:scale(1.2);filter:brightness(1.5)}}
+.tier{position:relative;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid var(--green);filter:drop-shadow(0 5px 0 #087a65);margin-top:-2px}
+.tier.one{--w:42px;--h:66px;--green:#35e39b;z-index:3}
+.tier.two{--w:72px;--h:82px;--green:#20c985;z-index:2}
+.tier.three{--w:104px;--h:94px;--green:#14a96f;z-index:1}
+.tier.four{--w:137px;--h:92px;--green:#0e895e;z-index:0}
+.tier:after{content:"";position:absolute;left:calc(var(--w) * -1);bottom:-6px;width:calc(var(--w) * 2);height:7px;background:#086d58;clip-path:polygon(0 0,100% 0,96% 100%,4% 100%)}
+.tier:before{content:"";position:absolute;z-index:6;left:calc(var(--w) * -.92);top:-2px;width:calc(var(--w) * 1.84);height:13px;background:#f4fdff;clip-path:polygon(0 0,13% 18%,22% 0,34% 35%,45% 8%,57% 38%,69% 4%,82% 27%,100% 0,94% 68%,81% 58%,70% 100%,55% 63%,42% 100%,28% 62%,15% 100%,5% 55%);filter:drop-shadow(0 2px 0 #9ed9ef)}
+.trunk{width:35px;height:38px;background:repeating-linear-gradient(90deg,#a95735 0 9px,#d9824b 9px 17px);border:4px solid #713b43;box-shadow:4px 0 #4b2d48;z-index:2}
+.ornament{position:absolute;width:13px;height:13px;border:3px solid #fff8;border-radius:0;box-shadow:2px 2px 0 #1118;z-index:5;animation:blink 1.2s steps(2,end) infinite}
+.o1{top:29%;left:40%;background:#ff4f87}.o2{top:44%;left:59%;background:#ffe66d;animation-delay:.3s}.o3{top:58%;left:32%;background:#51cfff;animation-delay:.6s}.o4{top:70%;left:63%;background:#ff4f87;animation-delay:.9s}.o5{top:79%;left:43%;background:#ffe66d;animation-delay:.2s}
+@keyframes blink{50%{filter:brightness(1.8);box-shadow:0 0 15px currentColor}}
+.garland{position:absolute;z-index:4;width:190px;height:210px;top:25%;left:50%;transform:translateX(-50%);border-bottom:3px dotted #ffe66d;border-radius:0 0 50% 50%;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:.9}
+.ground{position:absolute;bottom:0;width:100%;height:35px;background:repeating-linear-gradient(90deg,#eafaff 0 16px,#c7eaff 16px 32px);box-shadow:0 -5px 0 #fff}
+.ground:before{content:"";position:absolute;left:-5%;right:-5%;height:34px;bottom:18px;background:#effbff;clip-path:polygon(0 70%,8% 48%,17% 63%,27% 25%,38% 58%,49% 20%,60% 57%,72% 28%,84% 60%,94% 35%,100% 56%,100% 100%,0 100%);filter:drop-shadow(0 -3px 0 #fff)}
+.ground:after{content:"✦　 ·　 ✧　 ·　 ✦　 ·　 ✧　 ·　 ✦";position:absolute;bottom:5px;left:4%;right:0;color:#8ecde9;font-size:12px;letter-spacing:5px;white-space:nowrap;opacity:.9}
+.side-scene{position:absolute;inset:0;z-index:1;pointer-events:none}
+.side-tree{position:absolute;bottom:20px;font-size:clamp(42px,9vw,72px);line-height:1;filter:drop-shadow(4px 5px 0 #080d2b);animation:sideBob 3.2s ease-in-out infinite}
+.side-tree.left{left:2%;}.side-tree.right{right:2%;animation-delay:1.1s}
+.side-tree.small{font-size:clamp(34px,7vw,52px);bottom:25px;opacity:.9}
+.side-tree.left.small{left:15%}.side-tree.right.small{right:15%}
+.side-lamp{position:absolute;bottom:23px;font-size:clamp(35px,7vw,52px);filter:drop-shadow(0 0 12px #ffe66d88)}
+.side-lamp.left{left:3%;bottom:105px}.side-lamp.right{right:3%;bottom:105px}
+.side-heart{position:absolute;color:#ff6d9c;font-size:clamp(18px,4vw,28px);text-shadow:0 0 12px #ff4f87;animation:heartFloat 3s ease-in-out infinite}
+.side-heart.left{left:12%;top:34%}.side-heart.right{right:12%;top:27%;animation-delay:1.5s}
+.side-spark{position:absolute;color:#ffe66d;font-size:22px;text-shadow:0 0 12px #ffe66d;animation:starPulse 1.2s steps(2,end) infinite}
+.side-spark.a{left:7%;top:17%}.side-spark.b{right:8%;top:43%;animation-delay:.4s}
+@keyframes sideBob{50%{transform:translateY(-6px)}}
+@keyframes heartFloat{50%{transform:translateY(-12px) scale(1.15)}}
+.gift-row{position:absolute;bottom:17px;z-index:5;display:flex;align-items:flex-end;gap:13px}
+.gift{width:42px;height:36px;position:relative;border:4px solid #fff5;box-shadow:4px 4px 0 #080d2b;cursor:pointer;animation:giftBounce 1.8s steps(2,end) infinite}
+.gift:before{content:"";position:absolute;left:14px;top:-4px;width:7px;height:36px;background:#ffe66d}
+.gift:after{content:"";position:absolute;left:7px;top:-11px;width:20px;height:10px;border:4px solid #ffe66d;border-radius:50% 50% 0 0}
+.gift.pink{background:#ff4f87}.gift.blue{background:#51cfff;animation-delay:.4s}.gift.gold{background:#a66bff;animation-delay:.8s}
+@keyframes giftBounce{50%{transform:translateY(-7px)}}
+.controls{z-index:8;display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:13px}
+button{font: bold 12px "Courier New",monospace;color:#15183c;background:#ffe66d;border:0;border-bottom:5px solid #d69e35;padding:11px 14px;min-height:42px;box-shadow:3px 3px 0 #080d2b;cursor:pointer;touch-action:manipulation}
+button:active{transform:translate(2px,3px);border-bottom-width:2px;box-shadow:1px 1px 0 #080d2b}
+button.alt{background:#51f5bd;border-bottom-color:#169d82}
+.hint{z-index:5;font-size:10px;color:#b8c9ff;margin-top:11px;text-align:center}
+.toast{position:absolute;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);opacity:0;pointer-events:none;background:#fff1a6;color:#1a1744;border:4px solid #ff4f87;box-shadow:6px 6px 0 #080d2b;padding:15px 17px;text-align:center;font-weight:bold;font-size:14px;max-width:85%;transition:.2s}
 .toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.hud{position:absolute;z-index:11;left:9px;top:8px;font-size:9px;color:#e4eaff;background:#11143bcc;padding:6px 8px;border:2px solid #737bc0}
-@media(max-height:680px){.top{padding-top:5px}.scene{min-height:0}.tree-hit{height:190px;transform:translateX(-50%) scale(.85);transform-origin:bottom center}.snowman,.santa{transform:scale(.85);transform-origin:bottom center}.building{transform:scale(.85);transform-origin:bottom left}.shop{transform-origin:bottom right}.panel{padding-top:6px}.actions button{min-height:38px}}
-
-/* Adventure expansion */
-.actions{grid-template-columns:repeat(3,minmax(0,1fr))}
-.adventure-overlay{display:none;position:fixed;inset:0;z-index:50;background:#090d2e;align-items:stretch;justify-content:center;padding:0}
-.adventure-overlay.open{display:flex}
-.adventure-card{width:100%;height:100%;max-height:100svh;overflow:auto;background:linear-gradient(#171d50,#10143b);border:0;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));color:#fff;font-family:"Courier New",monospace}
-.adventure-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.adventure-head h2{font-size:18px;color:#fff1a6;margin:0}
-.adventure-close{min-width:42px;padding:7px;background:#ff77a6;border-bottom-color:#b42d68}
-.adventure-intro{font-size:12px;line-height:1.6;color:#dce6ff;margin:8px 0 12px}
-.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.game-tile{min-height:94px;text-align:left;padding:10px;background:#283064;color:#fff;border:2px solid #737bc0;border-bottom:5px solid #10143b;box-shadow:none}
-.game-tile strong{display:block;color:#ffe66d;font-size:13px;margin-bottom:6px}
-.game-tile span{font-size:10px;line-height:1.4;font-weight:400}
-.game-area{background:#0e153e;border:2px solid #737bc0;padding:12px;min-height:210px;text-align:center}
-.game-score{font-size:12px;color:#9fffe0;margin:4px 0 10px}
-.game-target{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;margin:6px;border:2px solid #ffe66d;background:#283064;font-size:27px;box-shadow:3px 3px #070b25}
-.game-target:active{transform:scale(.9)}
-.game-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
-.game-actions button{flex:1;min-width:110px}
-.wish-input{width:100%;padding:12px;border:2px solid #737bc0;background:#0e153e;color:white;font:14px "Courier New",monospace;margin:8px 0}
-.secret-banner{padding:12px;margin-top:10px;background:#4b2c79;border:2px solid #ffe66d;color:#fff1a6;line-height:1.7}
-.treasure-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
-.treasure{min-height:66px;font-size:27px;background:#293367;border:2px solid #7f8bd0;border-bottom:5px solid #0a1035}
-.treasure.found{background:#176c5d;border-color:#6dffd0}
-@media(max-width:380px){.actions{gap:6px}.actions button{font-size:10px}.adventure-card{padding:10px}.game-grid{gap:7px}}
-
-
-.pixel-game-scene{position:relative;width:100%;height:clamp(240px,43svh,390px);overflow:hidden;border:4px solid #737bc0;box-shadow:5px 5px #080d2c;background:#111942}
-.pixel-canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:manipulation}
-.scene-overlay-label{position:absolute;left:10px;top:9px;color:#fff1a6;font-size:10px;text-shadow:2px 2px #17143c;pointer-events:none}
-.game-hud{margin:12px 0;padding:10px;background:#242c65;border:2px solid #737bc0;text-align:center;color:#9fffe0;font-size:13px;min-height:40px}
-.game-actions button{font-size:12px}
-.treasure-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:10px;background:linear-gradient(#a8d9f5 0 70%,#eaf8ff 70%);border:3px solid #737bc0}
-.snow-dig{height:clamp(72px,12vh,100px);background:#eaf8ff;color:#263366;border:3px solid #b9e6ff;border-bottom:6px solid #83b9df;box-shadow:2px 3px #31517d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:25px}
-.snow-dig small{font-size:9px}.snow-dig.dug{background:#c9e5f5;border-color:#8ab8d8;color:#263366}.snow-dig.treasure-found{background:#b5f3d9;border-color:#43b98f}
-.treasure-status{text-align:center;padding:10px;color:#fff1a6;font-size:12px}
-.wish-form{position:absolute;bottom:8px;left:8px;right:8px;display:flex;gap:6px}.wish-form input,.wish-form select,.secret-room input{min-width:0;flex:1;padding:11px;border:2px solid #737bc0;background:#111942;color:white;font:12px monospace}
-.cabin-hint{text-align:center;background:#211b4d;color:#ffe66d;padding:8px;font-size:11px}
-.secret-room{height:100%;min-height:270px;background:radial-gradient(circle at 50% 35%,#58448e,#14183f 60%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;text-align:center}
-.locked-tree{font-size:85px;position:relative;filter:drop-shadow(0 0 12px #ffe66d)}.locked-tree span{font-size:28px;position:absolute;right:-12px;bottom:2px}
-.locked-tree.awaken{animation:treeAwaken .8s steps(3,end) infinite alternate;filter:drop-shadow(0 0 20px #ffe66d) drop-shadow(0 0 35px #ff9d42)}
-@keyframes treeAwaken{to{transform:scale(1.15);filter:brightness(1.8) drop-shadow(0 0 35px #ffe66d)}}
-.secret-door{color:#ffe66d;letter-spacing:3px;font-size:12px}.secret-room input{width:min(300px,100%);flex:0}
-@media(max-width:380px){.adventure-card{padding-left:9px;padding-right:9px}.game-tile{min-height:86px}.pixel-game-scene{height:38svh}}
-
+.pixel-heart{position:absolute;z-index:9;font-size:22px;pointer-events:none;animation:heartUp 1s steps(5,end) forwards}
+@keyframes heartUp{to{transform:translateY(-110px) scale(1.6);opacity:0}}
+@media(max-height:680px){.header{margin:0 0 4px}.scene-art{height:48vh;min-height:280px}.subtitle{margin-top:5px}.controls{margin-top:5px}.hint{margin-top:6px}}\n@media(max-width:390px){.side-tree.left.small{left:10%}.side-tree.right.small{right:10%}.side-lamp.left{left:0}.side-lamp.right{right:0}.side-heart.left{left:8%}.side-heart.right{right:8%}}
 </style>
 </head>
 <body>
-<div class="app">
-  <header class="top"><div class="kicker">★ 8-BIT CHRISTMAS ADVENTURE ★</div><h1>陈霄牛逼！</h1><div class="sub">欢迎来到像素圣诞小镇 · 2026</div></header>
-  <main class="scene" id="scene">
-    <div class="sky-stars"></div><div class="moon"></div><div class="pixel-cloud"></div>
-    <div class="mountain m1"></div><div class="mountain m2"></div>
-    <div class="snowfield"></div>
-    <div class="hud" id="hud">探索进度：0 / 6</div>
-    <div class="building house" data-name="暖暖小屋"><i class="window w1"></i><i class="window w2"></i><i class="door"></i></div>
-    <div class="building shop" data-name="圣诞礼物屋"><i class="door"></i></div>
-    <div class="lamp"></div>
-    <div class="tree-hit" id="tree">
-      <div class="tree-star">★</div><div class="leaf l1"></div><div class="leaf l2"></div><div class="leaf l3"></div><div class="leaf l4"></div>
-      <i class="bauble b1"></i><i class="bauble b2"></i><i class="bauble b3"></i><div class="trunk"></div>
+<main class="scene">
+  <div class="stars"></div><div class="aurora aurora-one"></div><div class="aurora aurora-two"></div><div class="distant-hills"></div><div class="moon"></div>
+  <div class="snow" id="snow"></div>
+  <header class="header"><div class="kicker">★ 8-BIT HOLIDAY SPECIAL ★</div><h1>圣诞快乐！</h1><div class="subtitle">PIXEL CHRISTMAS · 2026</div></header>
+  <section class="scene-art">
+    <div class="side-scene" aria-hidden="true">
+      <span class="side-tree left">🎄</span><span class="side-tree right">🎄</span>
+      <span class="side-tree left small">🌲</span><span class="side-tree right small">🌲</span>
+      <span class="side-lamp left">🏮</span><span class="side-lamp right">🏮</span>
+      <span class="side-heart left">♥</span><span class="side-heart right">♥</span>
+      <span class="side-spark a">✦</span><span class="side-spark b">✧</span>
     </div>
-    <div class="character snowman" data-name="雪人"><div class="hat"></div><div class="head"></div><div class="body"></div></div>
-    <div class="character santa" data-name="圣诞老人"><div class="hat"></div><div class="head"></div><div class="beard"></div><div class="coat"></div></div>
-    <div class="gifts"><div class="gift g1" data-gift="陈霄牛逼！愿你一路开挂！"></div><div class="gift g2" data-gift="陈霄牛逼！好运暴击！"></div><div class="gift g3" data-gift="陈霄牛逼！快乐值拉满！"></div></div>
-    <div class="snowfall" id="snowfall"></div>
-    <div class="toast" id="toast"></div>
-  </main>
-  <footer class="panel">
-    <div class="panel-title">✦ 轻点角色、建筑和礼物探索小镇 · 微信内如无响应请用 Safari 打开 ✦</div>
-    <div class="actions">
-      <button id="fireBtn">🎆 放烟花</button>
-      <button class="alt" id="snowBtn">❄ 暴雪模式</button>
-      <button class="pink" id="wishBtn">🎁 许个愿</button>
-      <button id="musicBtn">♫ 音效：关</button>
-      <button class="alt" id="adventureBtn">🎮 冒险玩法</button>
-    </div>
-  </footer>
-</div>
-
-<div class="adventure-overlay" id="adventureOverlay" aria-hidden="true">
-  <section class="adventure-card">
-    <div class="adventure-head">
-      <h2 id="adventureTitle">🎮 陈霄的圣诞冒险</h2>
-      <button class="adventure-close" id="adventureClose" aria-label="关闭">✕</button>
-    </div>
-    <div id="adventureBody">
-      <p class="adventure-intro">欢迎来到冒险大厅！完成挑战、收集礼物，解锁专属金色圣诞彩蛋。</p>
-      <div class="game-grid">
-        <button class="game-tile" data-mode="snowball"><strong>❄️ 打雪仗</strong><span>限时点击雪球目标，看看你能拿多少分。</span></button>
-        <button class="game-tile" data-mode="treasure"><strong>🎁 寻找隐藏礼物</strong><span>翻开雪地里的礼盒，找到全部 5 份惊喜。</span></button>
-        <button class="game-tile" data-mode="wish"><strong>🌠 烟花许愿大会</strong><span>写下愿望，让它伴着烟花飞上夜空。</span></button>
-        <button class="game-tile" data-mode="cabin"><strong>🏠 圣诞老人小屋</strong><span>进入小屋，看看圣诞老人准备了什么。</span></button>
-        <button class="game-tile" data-mode="arcade"><strong>🕹️ 圣诞小游戏合集</strong><span>接金币挑战，20 秒内尽可能多地收集。</span></button>
-        <button class="game-tile" data-mode="secret"><strong>✨ 隐藏彩蛋</strong><span>输入专属口令，解锁金色圣诞树与烟花。</span></button>
+    <div class="tree-wrap" id="tree" aria-label="点击圣诞树">
+      <div class="tree">
+        <div class="star-top">★</div>
+        <div class="tier one"></div><div class="tier two"></div><div class="tier three"></div><div class="tier four"></div>
+        <i class="ornament o1"></i><i class="ornament o2"></i><i class="ornament o3"></i><i class="ornament o4"></i><i class="ornament o5"></i>
+        <div class="trunk"></div>
       </div>
+      <div class="gift-row">
+        <div class="gift pink" data-gift="♥"></div>
+        <div class="gift blue" data-gift="♥"></div>
+        <div class="gift gold" data-gift="♥"></div>
+      </div>
+      <div class="ground"></div>
     </div>
   </section>
-</div>
-
+  <div class="controls">
+    <button id="snowBtn" class="alt">❄ 雪花：开启</button>
+    <button id="lightBtn">✦ 灯光：闪烁</button>
+    <button id="wishBtn">🎁 圣诞祝福</button>
+  </div>
+  <div class="hint">点一点圣诞树和礼物，收下像素世界的惊喜 ✨</div>
+  <div class="toast" id="toast">MERRY CHRISTMAS!<br>♥ ♥</div>
+</main>
 <script>
-const $=s=>document.querySelector(s), scene=$('#scene'), toast=$('#toast');
-let found=new Set(),snowOn=true,musicOn=false,audioCtx=null,toastTimer;
-function say(msg){toast.innerHTML=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2300)}
-function updateHud(){ $('#hud').textContent=`探索进度：${found.size} / 6`; }
-function discover(id,msg){if(!found.has(id)){found.add(id);updateHud()}say(msg)}
-function makeSnow(count){const box=$('#snowfall');box.innerHTML='';for(let i=0;i<count;i++){let f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'✦';f.style.left=Math.random()*100+'%';f.style.opacity=.35+Math.random()*.65;f.style.fontSize=(8+Math.random()*11)+'px';f.style.animationDuration=(4+Math.random()*7)+'s';f.style.animationDelay=(-Math.random()*10)+'s';box.appendChild(f)}}
-makeSnow(36);
-function handleSceneTap(target){
-  if(!target || !target.closest) return false;
-  const gift=target.closest('[data-gift]');
-  if(gift){
-    const gifts=Array.from(document.querySelectorAll('[data-gift]'));
-    const i=gifts.indexOf(gift);
-    discover('gift'+i,'🎁 '+gift.dataset.gift);
-    spark(gift);
-    return true;
-  }
-  const named=target.closest('[data-name]');
-  if(named){
-    const n=named.dataset.name;
-    const msgs={
-      '暖暖小屋':'🏠 欢迎来到暖暖小屋！<br>屋里有热可可和壁炉。',
-      '圣诞礼物屋':'🎀 欢迎光临礼物屋！<br>今天所有礼物都写着：陈霄牛逼！',
-      '雪人':'⛄ 雪人说：陈霄牛逼！<br>祝你这个冬天不怕冷，快乐不打烊！',
-      '圣诞老人':'🎅 圣诞老人送来特别祝福：<br>陈霄牛逼！梦想全部实现！'
-    };
-    discover(n,msgs[n]||'陈霄牛逼！');
-    spark(named);
-    return true;
-  }
-  if(target.closest('#tree')){
-    discover('tree','🎄 圣诞树的魔法亮起来了！<br><big>陈霄牛逼！</big><br>愿你永远闪闪发光！');
-    fireworks(3);
-    return true;
-  }
-  return false;
-}
-
-// iOS WeChat WebView compatibility:
-// - touchend handles direct finger taps (including older WebKit versions)
-// - click remains as keyboard/accessibility and browser fallback
-// - a short guard prevents the synthetic click after touchend from firing twice.
-let lastSceneActionAt=0;
-function dispatchSceneAction(e){
-  const now=Date.now();
-  if(now-lastSceneActionAt<550) return;
-  if(handleSceneTap(e.target)) lastSceneActionAt=now;
-}
-scene.addEventListener('touchend',dispatchSceneAction,{passive:true});
-scene.addEventListener('pointerup',dispatchSceneAction,{passive:true});
-scene.addEventListener('click',dispatchSceneAction,false);
-function spark(el){let r=el.getBoundingClientRect();for(let i=0;i<5;i++){let s=document.createElement('span');s.className='firework';s.textContent=['✦','★','♥'][i%3];s.style.left=(r.left+r.width/2+(Math.random()-.5)*60)+'px';s.style.top=(r.top+r.height/2+(Math.random()-.5)*40)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1050)}}
-function fireworks(n=5){for(let i=0;i<n;i++){setTimeout(()=>{let f=document.createElement('span');f.className='firework';f.textContent=['🎆','✦','✺','★'][Math.floor(Math.random()*4)];f.style.left=(8+Math.random()*84)+'vw';f.style.top=(12+Math.random()*38)+'vh';f.style.fontSize=(24+Math.random()*20)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1100)},i*180)}}
-$('#fireBtn').onclick=()=>{fireworks(9);say('🎆 烟花秀开始！<br>陈霄牛逼！全场最闪耀！')};
-$('#snowBtn').onclick=()=>{snowOn=!snowOn;$('#snowfall').style.display=snowOn?'block':'none';$('#snowBtn').textContent=snowOn?'❄ 暴雪模式':'❄ 停止下雪';if(snowOn)makeSnow(75)};
-$('#wishBtn').onclick=()=>say('🌠 许愿成功！<br><big>陈霄牛逼！</big><br>愿所有好事都发生！');
-$('#musicBtn').onclick=()=>{musicOn=!musicOn;$('#musicBtn').textContent='♫ 音效：'+(musicOn?'开':'关');if(musicOn){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();playTune()}catch(e){say('当前浏览器不支持音效，但小镇探险照常运行！')}}};
-function playTune(){if(!musicOn||!audioCtx)return;let notes=[659,784,880,784,659,523,587,659];let start=audioCtx.currentTime;notes.forEach((hz,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='square';o.frequency.value=hz;g.gain.setValueAtTime(.0001,start+i*.22);g.gain.exponentialRampToValueAtTime(.035,start+i*.22+.02);g.gain.exponentialRampToValueAtTime(.0001,start+i*.22+.19);o.connect(g);g.connect(audioCtx.destination);o.start(start+i*.22);o.stop(start+i*.22+.2)});setTimeout(()=>{if(musicOn)playTune()},1900)}
-// A gentle opening celebration
-setTimeout(()=>say('🎄 欢迎来到像素圣诞小镇！<br>四处点一点，收集惊喜吧！'),550);
-
-// Full-screen pixel mini-game engine (touch-first)
-const advOverlay=$('#adventureOverlay'), advBody=$('#adventureBody'), advTitle=$('#adventureTitle');
-let gameTimer=null, rafId=0, gameMode='', gameScore=0, gameLeft=0, gameActive=false, treasureSet=new Set(), wishValue='';
-const gameState={particles:[],targets:[],coins:[],found:0,opened:0,secret:false};
-function stopGame(){clearInterval(gameTimer);cancelAnimationFrame(rafId);gameActive=false;}
-function openAdventure(){stopGame();advTitle.textContent='🎮 陈霄的圣诞冒险';advBody.innerHTML=`<p class="adventure-intro">选择一场真正可以操作的像素小游戏！每个场景都有独立玩法。</p><div class="game-grid">
-<button class="game-tile" data-mode="snowball"><strong>❄️ 打雪仗战场</strong><span>瞄准雪人，发射雪球，连续命中拿高分。</span></button>
-<button class="game-tile" data-mode="treasure"><strong>🎁 雪地寻宝地图</strong><span>点击雪堆挖掘，找出藏起来的 5 份宝藏。</span></button>
-<button class="game-tile" data-mode="wish"><strong>🌠 烟花许愿夜空</strong><span>写下愿望、选颜色，亲手点燃夜空。</span></button>
-<button class="game-tile" data-mode="cabin"><strong>🏠 圣诞老人小屋</strong><span>探索房间，点开壁炉、礼物和神秘信件。</span></button>
-<button class="game-tile" data-mode="arcade"><strong>🪙 金币收集挑战</strong><span>金币会不断换位置，20 秒内尽可能收集。</span></button>
-<button class="game-tile" data-mode="secret"><strong>✨ 金色圣诞密室</strong><span>破解口令，触发专属圣诞树觉醒动画。</span></button></div>`;advOverlay.classList.add('open');advOverlay.setAttribute('aria-hidden','false');}
-function closeAdventure(){stopGame();advOverlay.classList.remove('open');advOverlay.setAttribute('aria-hidden','true');}
-$('#adventureBtn').addEventListener('click',openAdventure);$('#adventureClose').addEventListener('click',closeAdventure);advOverlay.addEventListener('click',e=>{if(e.target===advOverlay)closeAdventure()});
-advBody.addEventListener('click',e=>{const t=e.target.closest('[data-mode]');if(t)launchMode(t.dataset.mode);const a=e.target.closest('[data-action]');if(a)gameAction(a.dataset.action,a)});
-advBody.addEventListener('touchend',e=>{const t=e.target.closest('[data-mode]'),a=e.target.closest('[data-action]');if(t){e.preventDefault();launchMode(t.dataset.mode)}else if(a){e.preventDefault();gameAction(a.dataset.action,a)}},{passive:false});
-function gameShell(title,desc,scene,controls){advTitle.textContent=title;advBody.innerHTML=`<p class="adventure-intro">${desc}</p><div class="pixel-game-scene" id="pixelScene">${scene}</div><div class="game-hud" id="gameHud">准备开始</div><div class="game-actions">${controls}</div><div class="game-actions"><button class="alt" data-action="menu">↩ 返回冒险大厅</button></div>`;}
-function launchMode(mode){stopGame();gameMode=mode;gameScore=0;gameLeft=0;gameState.particles=[];gameState.targets=[];gameState.coins=[];
- if(mode==='snowball'){gameShell('❄️ 打雪仗战场','点击雪人或雪球目标发射雪球。命中会有雪花爆开，20 秒内尽量拿高分。',`<canvas id="gameCanvas" class="pixel-canvas" aria-label="打雪仗游戏画面"></canvas><div class="scene-overlay-label">SNOWBALL ARENA</div>`,`<button data-action="startSnow">开始比赛</button><button class="pink" data-action="throwSnow">发射雪球 ⛄</button>`);setupCanvas(drawSnow);}
- if(mode==='treasure'){gameState.found=0;gameState.opened=0;treasureSet=new Set(Array.from({length:12},(_,i)=>i).sort(()=>Math.random()-.5).slice(0,5));gameShell('🎁 雪地寻宝地图','这片雪地藏着 5 份宝藏。点击每一堆雪，挖掘里面的东西！',`<div class="treasure-map" id="treasureMap">${Array.from({length:12},(_,i)=>`<button class="snow-dig" data-action="dig" data-index="${i}"><span>❄️</span><small>雪堆 ${i+1}</small></button>`).join('')}</div><div class="treasure-status">宝藏：<b id="treasureCount">0 / 5</b>　已挖：<b id="digCount">0 / 12</b></div>`,`<button data-action="resetTreasure">重新生成地图</button>`);}
- if(mode==='wish'){gameShell('🌠 烟花许愿夜空','写下你的愿望，挑选烟花颜色，再点击夜空任意位置发射。',`<canvas id="gameCanvas" class="pixel-canvas wish-canvas"></canvas><div class="wish-form"><input id="wishInput" maxlength="48" placeholder="写下你的圣诞愿望…"><select id="wishColor"><option value="#ffdf65">金色烟花</option><option value="#ff6f9f">粉色烟花</option><option value="#62e8ff">冰蓝烟花</option><option value="#a78bfa">紫色烟花</option></select></div>`,`<button data-action="launchWish">🎆 发射我的愿望</button>`);setupCanvas(drawWish);}
- if(mode==='cabin'){gameShell('🏠 圣诞老人小屋','欢迎进屋！试着点击壁炉、礼物盒、桌子和窗户，看看藏着什么互动。',`<canvas id="gameCanvas" class="pixel-canvas cabin-canvas"></canvas><div class="cabin-hint" id="cabinHint">点房间里的物件探索吧！</div>`,`<button data-action="cabinGift">打开神秘礼物 🎁</button>`);setupCanvas(drawCabin);}
- if(mode==='arcade'){gameShell('🪙 金币收集挑战','点击画面里出现的金币收集它们。金币会不断换位置，限时 20 秒！',`<canvas id="gameCanvas" class="pixel-canvas" aria-label="金币收集游戏画面"></canvas>`,`<button data-action="startCoins">开始挑战</button>`);setupCanvas(drawCoins);}
- if(mode==='secret'){gameShell('✨ 金色圣诞密室','密室只认得真正的专属口令。输入后，看看会发生什么。',`<div class="secret-room"><div class="locked-tree">🎄<span>🔒</span></div><div class="secret-door">✦ SECRET ROOM ✦</div><input id="secretCode" maxlength="30" placeholder="输入神秘口令"><div id="secretFeedback">门后似乎有金色的光……</div></div>`,`<button data-action="unlockSecret">开启密室</button>`);}
-}
-function setupCanvas(draw){const c=$('#gameCanvas');if(!c)return;const resize=()=>{const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=Math.max(1,Math.floor(r.width*d));c.height=Math.max(1,Math.floor(r.height*d));const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);draw(c.getBoundingClientRect().width,c.getBoundingClientRect().height);};resize();c._draw=draw;c._resize=resize;window.addEventListener('resize',resize,{passive:true});c.addEventListener('pointerdown',e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;canvasTap(x,y,r.width,r.height);});}
-function pixelBackground(ctx,w,h,night=true){ctx.fillStyle=night?'#111942':'#bce8ff';ctx.fillRect(0,0,w,h);for(let i=0;i<30;i++){ctx.fillStyle=i%3?'#d9f4ff':'#fff1a6';ctx.fillRect((i*71)%w,(i*37)%Math.max(1,h*.62),2,2)}ctx.fillStyle=night?'#252e61':'#effaff';ctx.fillRect(0,h*.72,w,h*.28);ctx.fillStyle='#d0ecff';ctx.fillRect(0,h*.72,w,5);}
-function drawSnow(w,h){const c=$('#gameCanvas');if(!c)return;const x=c.getContext('2d');pixelBackground(x,w,h);x.fillStyle='#e95d78';x.fillRect(w*.08,h*.45,w*.22,h*.28);x.fillStyle='#ffe66d';x.beginPath();x.moveTo(w*.05,h*.46);x.lineTo(w*.19,h*.27);x.lineTo(w*.33,h*.46);x.fill();x.fillStyle='#fff';x.fillRect(w*.1,h*.51,10,10);x.fillRect(w*.25,h*.51,10,10);x.fillStyle='#fff';x.fillRect(w*.65,h*.55,40,38);x.fillRect(w*.67,h*.39,30,28);x.fillStyle='#ff9b35';x.fillRect(w*.72,h*.46,12,5);x.fillStyle='#17143c';x.fillRect(w*.68,h*.44,4,4);x.fillRect(w*.75,h*.44,4,4);x.fillStyle='#ff4f87';x.fillRect(w*.65,h*.37,34,7);x.fillStyle='#55f0bd';x.font='bold 12px monospace';x.fillText('TAP TO THROW!',w*.34,h*.18);gameState.targets=[{x:w*.7,y:h*.5,r:35}];}
-function drawWish(w,h){const c=$('#gameCanvas');if(!c)return;const x=c.getContext('2d');pixelBackground(x,w,h);x.fillStyle='#ffe66d';x.fillRect(w*.77,h*.1,26,26);x.fillStyle='#fff';x.font='12px monospace';x.fillText('TAP THE SKY',w*.35,h*.18);gameState.particles.forEach(p=>{x.fillStyle=p.color;x.fillRect(p.x,p.y,4,4)});}
-function drawCabin(w,h){const c=$('#gameCanvas');if(!c)return;const x=c.getContext('2d');x.fillStyle='#211b4d';x.fillRect(0,0,w,h);x.fillStyle='#713c68';x.fillRect(0,h*.12,w,h*.88);x.fillStyle='#9c5d55';x.fillRect(0,h*.75,w,h*.25);x.fillStyle='#ffe66d';x.fillRect(w*.1,h*.2,w*.22,h*.23);x.fillStyle='#ff8b45';x.fillRect(w*.14,h*.29,w*.14,h*.14);x.fillStyle='#542b5a';x.fillRect(w*.12,h*.38,w*.18,h*.09);x.fillStyle='#7c493e';x.fillRect(w*.4,h*.52,w*.4,h*.12);x.fillStyle='#d88c59';x.fillRect(w*.44,h*.47,w*.32,h*.07);x.fillStyle='#ff4f87';x.fillRect(w*.52,h*.34,42,42);x.fillStyle='#ffe66d';x.fillRect(w*.57,h*.34,8,42);x.fillRect(w*.52,h*.5,42,7);x.fillStyle='#fff1a6';x.font='bold 12px monospace';x.fillText('SANTA\'S CABIN',w*.32,h*.1);}
-function drawCoins(w,h){const c=$('#gameCanvas');if(!c)return;const x=c.getContext('2d');pixelBackground(x,w,h);x.fillStyle='#e95d78';x.fillRect(w*.08,h*.53,w*.2,h*.18);x.fillStyle='#ffe66d';x.font='bold 16px monospace';x.fillText('COLLECT COINS!',w*.3,h*.18);gameState.coins.forEach(p=>{x.fillStyle='#ffdf65';x.fillRect(p.x-11,p.y-11,22,22);x.fillStyle='#b77d31';x.fillRect(p.x-4,p.y-7,8,14)});}
-function canvasTap(x,y,w,h){if(!gameActive&&gameMode!=='wish'&&gameMode!=='cabin')return;if(gameMode==='snowball'){gameScore++;const c=$('#gameCanvas'),ctx=c.getContext('2d');ctx.fillStyle='#fff';for(let i=0;i<12;i++)ctx.fillRect(x+(Math.random()-.5)*65,y+(Math.random()-.5)*65,4,4);$('#gameHud').textContent=`命中 ${gameScore} 次！继续攻击！`;drawSnow(w,h);}
- if(gameMode==='wish'){gameState.particles=[];for(let i=0;i<44;i++){const a=Math.PI*2*i/44,rad=18+Math.random()*35;gameState.particles.push({x:x+Math.cos(a)*rad,y:y+Math.sin(a)*rad,color:$('#wishColor')?.value||'#ffdf65'});}drawWish(w,h);$('#gameHud').textContent='🎆 烟花绽放！愿望正在飞向夜空。';}
- if(gameMode==='cabin'){const msg=y>h*.65?'🪵 木地板咯吱响了一声！':x<w*.36&&y<h*.5?'🔥 壁炉暖烘烘的，里面藏着一颗星星！':x>w*.4&&y>h*.3?'🎁 礼物盒在发光，里面似乎有惊喜！':'🪟 窗外的雪花正在跳舞！';$('#cabinHint').textContent=msg;sparkGame(x,y);}
- if(gameMode==='arcade'){const idx=gameState.coins.findIndex(p=>Math.hypot(p.x-x,p.y-y)<28);if(idx>=0){gameState.coins.splice(idx,1);gameScore++;$('#gameHud').textContent=`金币 ${gameScore} 枚！剩余 ${gameLeft} 秒`;const c=$('#gameCanvas');drawCoins(w,h);}}
-}
-function sparkGame(x,y){gameState.particles=[];for(let i=0;i<16;i++)gameState.particles.push({x:x+(Math.random()-.5)*60,y:y+(Math.random()-.5)*40,color:'#ffe66d'});}
-function gameAction(action){if(action==='menu'){openAdventure();return;}
- if(action==='startSnow'){gameScore=0;gameLeft=20;gameActive=true;$('#gameHud').textContent='20 秒！瞄准雪人发射！';gameTimer=setInterval(()=>{gameLeft--;$('#gameHud').textContent=`得分 ${gameScore}　剩余 ${gameLeft} 秒`;if(gameLeft<=0){stopGame();$('#gameHud').textContent=`比赛结束！命中 ${gameScore} 次！`;discover('snowball','❄️ 打雪仗完成！');}},1000);}
- if(action==='throwSnow'&&gameActive){gameScore++;$('#gameHud').textContent=`雪球命中！得分 ${gameScore}`;const c=$('#gameCanvas');if(c)c._draw(c.clientWidth,c.clientHeight);}
- if(action==='resetTreasure'){launchMode('treasure');}
- if(action==='launchWish'){const v=($('#wishInput')?.value||'').trim();if(!v){$('#gameHud').textContent='先写下一句愿望，再发射烟花！';return;}$('#gameHud').textContent=`愿望已发射：${v}`;for(let i=0;i<5;i++)setTimeout(()=>{const c=$('#gameCanvas');if(c){const r=c.getBoundingClientRect();canvasTap(Math.random()*r.width,r.height*(.2+Math.random()*.45),r.width,r.height);}},i*160);discover('wish','🌠 愿望已经乘着烟花出发！');}
- if(action==='cabinGift'){ $('#cabinHint').textContent='🎁 礼物打开了！里面是一张金色卡片：陈霄牛逼！';fireworks(8);discover('cabin','🎅 圣诞老人送出神秘礼物！');}
- if(action==='startCoins'){gameScore=0;gameLeft=20;gameActive=true;const c=$('#gameCanvas');const spawn=()=>{if(!c||!gameActive)return;gameState.coins.push({x:20+Math.random()*(c.clientWidth-40),y:40+Math.random()*(c.clientHeight-80)});if(gameState.coins.length>5)gameState.coins.shift();c._draw(c.clientWidth,c.clientHeight);};spawn();gameTimer=setInterval(()=>{gameLeft--;$('#gameHud').textContent=`金币 ${gameScore}　剩余 ${gameLeft} 秒`;spawn();if(gameLeft<=0){stopGame();$('#gameHud').textContent=`挑战结束！收集 ${gameScore} 枚金币！`;if(gameScore>0)discover('arcade','🪙 金币挑战完成！');}},1000);}
- if(action==='unlockSecret'){const v=($('#secretCode')?.value||'').replace(/\s/g,'').toLowerCase();if(v==='陈霄牛逼'||v==='chenxiao'||v==='cxnb'){$('#secretFeedback').innerHTML='✨ 密室开启！<br><strong>金色圣诞树觉醒！陈霄牛逼！</strong>';$('.locked-tree').classList.add('awaken');fireworks(16);discover('secret','✨ 隐藏彩蛋解锁成功！');}else $('#secretFeedback').textContent='口令不正确，再试试：陈霄牛逼';}
-}
-advBody.addEventListener('click',e=>{const a=e.target.closest('[data-action="dig"]');if(!a||gameMode!=='treasure')return;const i=Number(a.dataset.index);if(a.classList.contains('dug'))return;a.classList.add('dug');gameState.opened++;if(treasureSet.has(i)){gameState.found++;a.innerHTML='<span>🎁</span><small>找到宝藏！</small>';a.classList.add('treasure-found');$('#gameHud').textContent='🎉 找到一份宝藏！';}else{a.innerHTML='<span>🪨</span><small>只有石头</small>';$('#gameHud').textContent='再找找，宝藏藏在别处！';}$('#treasureCount').textContent=`${gameState.found} / 5` ;$('#digCount').textContent=`${gameState.opened} / 12`;if(gameState.found===5){$('#gameHud').textContent='🎊 五份宝藏全部找到！陈霄牛逼！';discover('treasure','🎁 寻宝成功！五份礼物全部找到！');fireworks(10);}else if(gameState.opened===12)$('#gameHud').textContent=`地图挖完啦，找到 ${gameState.found} / 5 份宝藏。`;
-});
-
+const snow=document.getElementById('snow');
+function makeSnow(n=105){snow.innerHTML='';for(let i=0;i<n;i++){const f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'✦':'❄';f.style.left=Math.random()*100+'%';f.style.opacity=.35+Math.random()*.65;f.style.fontSize=(8+Math.random()*10)+'px';f.style.animationDuration=(5+Math.random()*8)+'s';f.style.animationDelay=(-Math.random()*12)+'s';snow.appendChild(f)}}
+makeSnow();
+let snowOn=true,lightsOn=true;
+document.getElementById('snowBtn').onclick=()=>{snowOn=!snowOn;snow.style.display=snowOn?'block':'none';document.getElementById('snowBtn').textContent='❄ 雪花：'+(snowOn?'开启':'关闭')};
+document.getElementById('lightBtn').onclick=()=>{lightsOn=!lightsOn;document.querySelectorAll('.ornament').forEach(x=>x.style.animationPlayState=lightsOn?'running':'paused');document.getElementById('lightBtn').textContent='✦ 灯光：'+(lightsOn?'闪烁':'常亮')};
+const toast=document.getElementById('toast');let toastTimer;
+function showToast(msg){toast.innerHTML=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200)}
+document.getElementById('wishBtn').onclick=()=>showToast('🎄 MERRY CHRISTMAS!<br>♥ ♥');
+document.getElementById('tree').addEventListener('click',e=>{if(e.target.closest('.gift'))return;showToast('✨ 叮！圣诞魔法已启动！<br>♥ ♥');const h=document.createElement('span');h.className='pixel-heart';h.textContent='♥';h.style.left=(e.clientX-10)+'px';h.style.top=(e.clientY-10)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),1100)});
+document.querySelectorAll('.gift').forEach(g=>g.addEventListener('click',e=>{e.stopPropagation();showToast('🎁 '+g.dataset.gift)}));
 </script>
-</body>
-</html>
+</body></html>
