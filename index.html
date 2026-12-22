@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10143b">
-<title>陈霄牛逼！像素圣诞小镇</title>
+<title>陈霄牛逼！像素圣诞冒险世界</title>
 <style>
 :root{--ink:#11143b;--cream:#fff2a6;--pink:#ff4f87;--mint:#55f0bd;--cyan:#55d9ff}
 *{box-sizing:border-box}
@@ -83,6 +83,52 @@ h1{margin:4px 0 2px;font-size:clamp(23px,7vw,34px);color:#fff1a6}
 .toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .hud{position:absolute;z-index:11;left:9px;top:8px;font-size:9px;color:#e4eaff;background:#11143bcc;padding:6px 8px;border:2px solid #737bc0}
 @media(max-height:680px){.top{padding-top:5px}.scene{min-height:0}.tree-hit{height:190px;transform:translateX(-50%) scale(.85);transform-origin:bottom center}.snowman,.santa{transform:scale(.85);transform-origin:bottom center}.building{transform:scale(.85);transform-origin:bottom left}.shop{transform-origin:bottom right}.panel{padding-top:6px}.actions button{min-height:38px}}
+
+/* Adventure expansion */
+.actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+.adventure-overlay{display:none;position:fixed;inset:0;z-index:50;background:#090d2e;align-items:stretch;justify-content:center;padding:0}
+.adventure-overlay.open{display:flex}
+.adventure-card{width:100%;height:100%;max-height:100svh;overflow:auto;background:linear-gradient(#171d50,#10143b);border:0;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));color:#fff;font-family:"Courier New",monospace}
+.adventure-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.adventure-head h2{font-size:18px;color:#fff1a6;margin:0}
+.adventure-close{min-width:42px;padding:7px;background:#ff77a6;border-bottom-color:#b42d68}
+.adventure-intro{font-size:12px;line-height:1.6;color:#dce6ff;margin:8px 0 12px}
+.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.game-tile{min-height:94px;text-align:left;padding:10px;background:#283064;color:#fff;border:2px solid #737bc0;border-bottom:5px solid #10143b;box-shadow:none}
+.game-tile strong{display:block;color:#ffe66d;font-size:13px;margin-bottom:6px}
+.game-tile span{font-size:10px;line-height:1.4;font-weight:400}
+.game-area{background:#0e153e;border:2px solid #737bc0;padding:12px;min-height:210px;text-align:center}
+.game-score{font-size:12px;color:#9fffe0;margin:4px 0 10px}
+.game-target{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;margin:6px;border:2px solid #ffe66d;background:#283064;font-size:27px;box-shadow:3px 3px #070b25}
+.game-target:active{transform:scale(.9)}
+.game-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.game-actions button{flex:1;min-width:110px}
+.wish-input{width:100%;padding:12px;border:2px solid #737bc0;background:#0e153e;color:white;font:14px "Courier New",monospace;margin:8px 0}
+.secret-banner{padding:12px;margin-top:10px;background:#4b2c79;border:2px solid #ffe66d;color:#fff1a6;line-height:1.7}
+.treasure-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.treasure{min-height:66px;font-size:27px;background:#293367;border:2px solid #7f8bd0;border-bottom:5px solid #0a1035}
+.treasure.found{background:#176c5d;border-color:#6dffd0}
+@media(max-width:380px){.actions{gap:6px}.actions button{font-size:10px}.adventure-card{padding:10px}.game-grid{gap:7px}}
+
+
+.pixel-game-scene{position:relative;width:100%;height:clamp(240px,43svh,390px);overflow:hidden;border:4px solid #737bc0;box-shadow:5px 5px #080d2c;background:#111942}
+.pixel-canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:manipulation}
+.scene-overlay-label{position:absolute;left:10px;top:9px;color:#fff1a6;font-size:10px;text-shadow:2px 2px #17143c;pointer-events:none}
+.game-hud{margin:12px 0;padding:10px;background:#242c65;border:2px solid #737bc0;text-align:center;color:#9fffe0;font-size:13px;min-height:40px}
+.game-actions button{font-size:12px}
+.treasure-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:10px;background:linear-gradient(#a8d9f5 0 70%,#eaf8ff 70%);border:3px solid #737bc0}
+.snow-dig{height:clamp(72px,12vh,100px);background:#eaf8ff;color:#263366;border:3px solid #b9e6ff;border-bottom:6px solid #83b9df;box-shadow:2px 3px #31517d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:25px}
+.snow-dig small{font-size:9px}.snow-dig.dug{background:#c9e5f5;border-color:#8ab8d8;color:#263366}.snow-dig.treasure-found{background:#b5f3d9;border-color:#43b98f}
+.treasure-status{text-align:center;padding:10px;color:#fff1a6;font-size:12px}
+.wish-form{position:absolute;bottom:8px;left:8px;right:8px;display:flex;gap:6px}.wish-form input,.wish-form select,.secret-room input{min-width:0;flex:1;padding:11px;border:2px solid #737bc0;background:#111942;color:white;font:12px monospace}
+.cabin-hint{text-align:center;background:#211b4d;color:#ffe66d;padding:8px;font-size:11px}
+.secret-room{height:100%;min-height:270px;background:radial-gradient(circle at 50% 35%,#58448e,#14183f 60%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;text-align:center}
+.locked-tree{font-size:85px;position:relative;filter:drop-shadow(0 0 12px #ffe66d)}.locked-tree span{font-size:28px;position:absolute;right:-12px;bottom:2px}
+.locked-tree.awaken{animation:treeAwaken .8s steps(3,end) infinite alternate;filter:drop-shadow(0 0 20px #ffe66d) drop-shadow(0 0 35px #ff9d42)}
+@keyframes treeAwaken{to{transform:scale(1.15);filter:brightness(1.8) drop-shadow(0 0 35px #ffe66d)}}
+.secret-door{color:#ffe66d;letter-spacing:3px;font-size:12px}.secret-room input{width:min(300px,100%);flex:0}
+@media(max-width:380px){.adventure-card{padding-left:9px;padding-right:9px}.game-tile{min-height:86px}.pixel-game-scene{height:38svh}}
+
 </style>
 </head>
 <body>
@@ -113,9 +159,31 @@ h1{margin:4px 0 2px;font-size:clamp(23px,7vw,34px);color:#fff1a6}
       <button class="alt" id="snowBtn">❄ 暴雪模式</button>
       <button class="pink" id="wishBtn">🎁 许个愿</button>
       <button id="musicBtn">♫ 音效：关</button>
+      <button class="alt" id="adventureBtn">🎮 冒险玩法</button>
     </div>
   </footer>
 </div>
+
+<div class="adventure-overlay" id="adventureOverlay" aria-hidden="true">
+  <section class="adventure-card">
+    <div class="adventure-head">
+      <h2 id="adventureTitle">🎮 陈霄的圣诞冒险</h2>
+      <button class="adventure-close" id="adventureClose" aria-label="关闭">✕</button>
+    </div>
+    <div id="adventureBody">
+      <p class="adventure-intro">欢迎来到冒险大厅！完成挑战、收集礼物，解锁专属金色圣诞彩蛋。</p>
+      <div class="game-grid">
+        <button class="game-tile" data-mode="snowball"><strong>❄️ 打雪仗</strong><span>限时点击雪球目标，看看你能拿多少分。</span></button>
+        <button class="game-tile" data-mode="treasure"><strong>🎁 寻找隐藏礼物</strong><span>翻开雪地里的礼盒，找到全部 5 份惊喜。</span></button>
+        <button class="game-tile" data-mode="wish"><strong>🌠 烟花许愿大会</strong><span>写下愿望，让它伴着烟花飞上夜空。</span></button>
+        <button class="game-tile" data-mode="cabin"><strong>🏠 圣诞老人小屋</strong><span>进入小屋，看看圣诞老人准备了什么。</span></button>
+        <button class="game-tile" data-mode="arcade"><strong>🕹️ 圣诞小游戏合集</strong><span>接金币挑战，20 秒内尽可能多地收集。</span></button>
+        <button class="game-tile" data-mode="secret"><strong>✨ 隐藏彩蛋</strong><span>输入专属口令，解锁金色圣诞树与烟花。</span></button>
+      </div>
+    </div>
+  </section>
+</div>
+
 <script>
 const $=s=>document.querySelector(s), scene=$('#scene'), toast=$('#toast');
 let found=new Set(),snowOn=true,musicOn=false,audioCtx=null,toastTimer;
@@ -177,6 +245,56 @@ $('#musicBtn').onclick=()=>{musicOn=!musicOn;$('#musicBtn').textContent='♫ 音
 function playTune(){if(!musicOn||!audioCtx)return;let notes=[659,784,880,784,659,523,587,659];let start=audioCtx.currentTime;notes.forEach((hz,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='square';o.frequency.value=hz;g.gain.setValueAtTime(.0001,start+i*.22);g.gain.exponentialRampToValueAtTime(.035,start+i*.22+.02);g.gain.exponentialRampToValueAtTime(.0001,start+i*.22+.19);o.connect(g);g.connect(audioCtx.destination);o.start(start+i*.22);o.stop(start+i*.22+.2)});setTimeout(()=>{if(musicOn)playTune()},1900)}
 // A gentle opening celebration
 setTimeout(()=>say('🎄 欢迎来到像素圣诞小镇！<br>四处点一点，收集惊喜吧！'),550);
+
+// Full-screen pixel mini-game engine (touch-first)
+const advOverlay=$('#adventureOverlay'), advBody=$('#adventureBody'), advTitle=$('#adventureTitle');
+let gameTimer=null, rafId=0, gameMode='', gameScore=0, gameLeft=0, gameActive=false, treasureSet=new Set(), wishValue='';
+const gameState={particles:[],targets:[],coins:[],found:0,opened:0,secret:false};
+function stopGame(){clearInterval(gameTimer);cancelAnimationFrame(rafId);gameActive=false;}
+function openAdventure(){stopGame();advTitle.textContent='🎮 陈霄的圣诞冒险';advBody.innerHTML=`<p class="adventure-intro">选择一场真正可以操作的像素小游戏！每个场景都有独立玩法。</p><div class="game-grid">
+<button class="game-tile" data-mode="snowball"><strong>❄️ 打雪仗战场</strong><span>瞄准雪人，发射雪球，连续命中拿高分。</span></button>
+<button class="game-tile" data-mode="treasure"><strong>🎁 雪地寻宝地图</strong><span>点击雪堆挖掘，找出藏起来的 5 份宝藏。</span></button>
+<button class="game-tile" data-mode="wish"><strong>🌠 烟花许愿夜空</strong><span>写下愿望、选颜色，亲手点燃夜空。</span></button>
+<button class="game-tile" data-mode="cabin"><strong>🏠 圣诞老人小屋</strong><span>探索房间，点开壁炉、礼物和神秘信件。</span></button>
+<button class="game-tile" data-mode="arcade"><strong>🪙 金币收集挑战</strong><span>金币会不断换位置，20 秒内尽可能收集。</span></button>
+<button class="game-tile" data-mode="secret"><strong>✨ 金色圣诞密室</strong><span>破解口令，触发专属圣诞树觉醒动画。</span></button></div>`;advOverlay.classList.add('open');advOverlay.setAttribute('aria-hidden','false');}
+function closeAdventure(){stopGame();advOverlay.classList.remove('open');advOverlay.setAttribute('aria-hidden','true');}
+$('#adventureBtn').addEventListener('click',openAdventure);$('#adventureClose').addEventListener('click',closeAdventure);advOverlay.addEventListener('click',e=>{if(e.target===advOverlay)closeAdventure()});
+advBody.addEventListener('click',e=>{const t=e.target.closest('[data-mode]');if(t)launchMode(t.dataset.mode);const a=e.target.closest('[data-action]');if(a)gameAction(a.dataset.action,a)});
+advBody.addEventListener('touchend',e=>{const t=e.target.closest('[data-mode]'),a=e.target.closest('[data-action]');if(t){e.preventDefault();launchMode(t.dataset.mode)}else if(a){e.preventDefault();gameAction(a.dataset.action,a)}},{passive:false});
+function gameShell(title,desc,scene,controls){advTitle.textContent=title;advBody.innerHTML=`<p class="adventure-intro">${desc}</p><div class="pixel-game-scene" id="pixelScene">${scene}</div><div class="game-hud" id="gameHud">准备开始</div><div class="game-actions">${controls}</div><div class="game-actions"><button class="alt" data-action="menu">↩ 返回冒险大厅</button></div>`;}
+function launchMode(mode){stopGame();gameMode=mode;gameScore=0;gameLeft=0;gameState.particles=[];gameState.targets=[];gameState.coins=[];
+ if(mode==='snowball'){gameShell('❄️ 打雪仗战场','点击雪人或雪球目标发射雪球。命中会有雪花爆开，20 秒内尽量拿高分。',`<canvas id="gameCanvas" class="pixel-canvas" aria-label="打雪仗游戏画面"></canvas><div class="scene-overlay-label">SNOWBALL ARENA</div>`,`<button data-action="startSnow">开始比赛</button><button class="pink" data-action="throwSnow">发射雪球 ⛄</button>`);setupCanvas(drawSnow);}
+ if(mode==='treasure'){gameState.found=0;gameState.opened=0;treasureSet=new Set(Array.from({length:12},(_,i)=>i).sort(()=>Math.random()-.5).slice(0,5));gameShell('🎁 雪地寻宝地图','这片雪地藏着 5 份宝藏。点击每一堆雪，挖掘里面的东西！',`<div class="treasure-map" id="treasureMap">${Array.from({length:12},(_,i)=>`<button class="snow-dig" data-action="dig" data-index="${i}"><span>❄️</span><small>雪堆 ${i+1}</small></button>`).join('')}</div><div class="treasure-status">宝藏：<b id="treasureCount">0 / 5</b>　已挖：<b id="digCount">0 / 12</b></div>`,`<button data-action="resetTreasure">重新生成地图</button>`);}
+ if(mode==='wish'){gameShell('🌠 烟花许愿夜空','写下你的愿望，挑选烟花颜色，再点击夜空任意位置发射。',`<canvas id="gameCanvas" class="pixel-canvas wish-canvas"></canvas><div class="wish-form"><input id="wishInput" maxlength="48" placeholder="写下你的圣诞愿望…"><select id="wishColor"><option value="#ffdf65">金色烟花</option><option value="#ff6f9f">粉色烟花</option><option value="#62e8ff">冰蓝烟花</option><option value="#a78bfa">紫色烟花</option></select></div>`,`<button data-action="launchWish">🎆 发射我的愿望</button>`);setupCanvas(drawWish);}
+ if(mode==='cabin'){gameShell('🏠 圣诞老人小屋','欢迎进屋！试着点击壁炉、礼物盒、桌子和窗户，看看藏着什么互动。',`<canvas id="gameCanvas" class="pixel-canvas cabin-canvas"></canvas><div class="cabin-hint" id="cabinHint">点房间里的物件探索吧！</div>`,`<button data-action="cabinGift">打开神秘礼物 🎁</button>`);setupCanvas(drawCabin);}
+ if(mode==='arcade'){gameShell('🪙 金币收集挑战','点击画面里出现的金币收集它们。金币会不断换位置，限时 20 秒！',`<canvas id="gameCanvas" class="pixel-canvas" aria-label="金币收集游戏画面"></canvas>`,`<button data-action="startCoins">开始挑战</button>`);setupCanvas(drawCoins);}
+ if(mode==='secret'){gameShell('✨ 金色圣诞密室','密室只认得真正的专属口令。输入后，看看会发生什么。',`<div class="secret-room"><div class="locked-tree">🎄<span>🔒</span></div><div class="secret-door">✦ SECRET ROOM ✦</div><input id="secretCode" maxlength="30" placeholder="输入神秘口令"><div id="secretFeedback">门后似乎有金色的光……</div></div>`,`<button data-action="unlockSecret">开启密室</button>`);}
+}
+function setupCanvas(draw){const c=$('#gameCanvas');if(!c)return;const resize=()=>{const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=Math.max(1,Math.floor(r.width*d));c.height=Math.max(1,Math.floor(r.height*d));const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);draw(c.getBoundingClientRect().width,c.getBoundingClientRect().height);};resize();c._draw=draw;c._resize=resize;window.addEventListener('resize',resize,{passive:true});c.addEventListener('pointerdown',e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;canvasTap(x,y,r.width,r.height);});}
+function pixelBackground(ctx,w,h,night=true){ctx.fillStyle=night?'#111942':'#bce8ff';ctx.fillRect(0,0,w,h);for(let i=0;i<30;i++){ctx.fillStyle=i%3?'#d9f4ff':'#fff1a6';ctx.fillRect((i*71)%w,(i*37)%Math.max(1,h*.62),2,2)}ctx.fillStyle=night?'#252e61':'#effaff';ctx.fillRect(0,h*.72,w,h*.28);ctx.fillStyle='#d0ecff';ctx.fillRect(0,h*.72,w,5);}
+function drawSnow(w,h){const c=$('#gameCanvas');if(!c)return;const x=c.getContext('2d');pixelBackground(x,w,h);x.fillStyle='#e95d78';x.fillRect(w*.08,h*.45,w*.22,h*.28);x.fillStyle='#ffe66d';x.beginPath();x.moveTo(w*.05,h*.46);x.lineTo(w*.19,h*.27);x.lineTo(w*.33,h*.46);x.fill();x.fillStyle='#fff';x.fillRect(w*.1,h*.51,10,10);x.fillRect(w*.25,h*.51,10,10);x.fillStyle='#fff';x.fillRect(w*.65,h*.55,40,38);x.fillRect(w*.67,h*.39,30,28);x.fillStyle='#ff9b35';x.fillRect(w*.72,h*.46,12,5);x.fillStyle='#17143c';x.fillRect(w*.68,h*.44,4,4);x.fillRect(w*.75,h*.44,4,4);x.fillStyle='#ff4f87';x.fillRect(w*.65,h*.37,34,7);x.fillStyle='#55f0bd';x.font='bold 12px monospace';x.fillText('TAP TO THROW!',w*.34,h*.18);gameState.targets=[{x:w*.7,y:h*.5,r:35}];}
+function drawWish(w,h){const c=$('#gameCanvas');if(!c)return;const x=c.getContext('2d');pixelBackground(x,w,h);x.fillStyle='#ffe66d';x.fillRect(w*.77,h*.1,26,26);x.fillStyle='#fff';x.font='12px monospace';x.fillText('TAP THE SKY',w*.35,h*.18);gameState.particles.forEach(p=>{x.fillStyle=p.color;x.fillRect(p.x,p.y,4,4)});}
+function drawCabin(w,h){const c=$('#gameCanvas');if(!c)return;const x=c.getContext('2d');x.fillStyle='#211b4d';x.fillRect(0,0,w,h);x.fillStyle='#713c68';x.fillRect(0,h*.12,w,h*.88);x.fillStyle='#9c5d55';x.fillRect(0,h*.75,w,h*.25);x.fillStyle='#ffe66d';x.fillRect(w*.1,h*.2,w*.22,h*.23);x.fillStyle='#ff8b45';x.fillRect(w*.14,h*.29,w*.14,h*.14);x.fillStyle='#542b5a';x.fillRect(w*.12,h*.38,w*.18,h*.09);x.fillStyle='#7c493e';x.fillRect(w*.4,h*.52,w*.4,h*.12);x.fillStyle='#d88c59';x.fillRect(w*.44,h*.47,w*.32,h*.07);x.fillStyle='#ff4f87';x.fillRect(w*.52,h*.34,42,42);x.fillStyle='#ffe66d';x.fillRect(w*.57,h*.34,8,42);x.fillRect(w*.52,h*.5,42,7);x.fillStyle='#fff1a6';x.font='bold 12px monospace';x.fillText('SANTA\'S CABIN',w*.32,h*.1);}
+function drawCoins(w,h){const c=$('#gameCanvas');if(!c)return;const x=c.getContext('2d');pixelBackground(x,w,h);x.fillStyle='#e95d78';x.fillRect(w*.08,h*.53,w*.2,h*.18);x.fillStyle='#ffe66d';x.font='bold 16px monospace';x.fillText('COLLECT COINS!',w*.3,h*.18);gameState.coins.forEach(p=>{x.fillStyle='#ffdf65';x.fillRect(p.x-11,p.y-11,22,22);x.fillStyle='#b77d31';x.fillRect(p.x-4,p.y-7,8,14)});}
+function canvasTap(x,y,w,h){if(!gameActive&&gameMode!=='wish'&&gameMode!=='cabin')return;if(gameMode==='snowball'){gameScore++;const c=$('#gameCanvas'),ctx=c.getContext('2d');ctx.fillStyle='#fff';for(let i=0;i<12;i++)ctx.fillRect(x+(Math.random()-.5)*65,y+(Math.random()-.5)*65,4,4);$('#gameHud').textContent=`命中 ${gameScore} 次！继续攻击！`;drawSnow(w,h);}
+ if(gameMode==='wish'){gameState.particles=[];for(let i=0;i<44;i++){const a=Math.PI*2*i/44,rad=18+Math.random()*35;gameState.particles.push({x:x+Math.cos(a)*rad,y:y+Math.sin(a)*rad,color:$('#wishColor')?.value||'#ffdf65'});}drawWish(w,h);$('#gameHud').textContent='🎆 烟花绽放！愿望正在飞向夜空。';}
+ if(gameMode==='cabin'){const msg=y>h*.65?'🪵 木地板咯吱响了一声！':x<w*.36&&y<h*.5?'🔥 壁炉暖烘烘的，里面藏着一颗星星！':x>w*.4&&y>h*.3?'🎁 礼物盒在发光，里面似乎有惊喜！':'🪟 窗外的雪花正在跳舞！';$('#cabinHint').textContent=msg;sparkGame(x,y);}
+ if(gameMode==='arcade'){const idx=gameState.coins.findIndex(p=>Math.hypot(p.x-x,p.y-y)<28);if(idx>=0){gameState.coins.splice(idx,1);gameScore++;$('#gameHud').textContent=`金币 ${gameScore} 枚！剩余 ${gameLeft} 秒`;const c=$('#gameCanvas');drawCoins(w,h);}}
+}
+function sparkGame(x,y){gameState.particles=[];for(let i=0;i<16;i++)gameState.particles.push({x:x+(Math.random()-.5)*60,y:y+(Math.random()-.5)*40,color:'#ffe66d'});}
+function gameAction(action){if(action==='menu'){openAdventure();return;}
+ if(action==='startSnow'){gameScore=0;gameLeft=20;gameActive=true;$('#gameHud').textContent='20 秒！瞄准雪人发射！';gameTimer=setInterval(()=>{gameLeft--;$('#gameHud').textContent=`得分 ${gameScore}　剩余 ${gameLeft} 秒`;if(gameLeft<=0){stopGame();$('#gameHud').textContent=`比赛结束！命中 ${gameScore} 次！`;discover('snowball','❄️ 打雪仗完成！');}},1000);}
+ if(action==='throwSnow'&&gameActive){gameScore++;$('#gameHud').textContent=`雪球命中！得分 ${gameScore}`;const c=$('#gameCanvas');if(c)c._draw(c.clientWidth,c.clientHeight);}
+ if(action==='resetTreasure'){launchMode('treasure');}
+ if(action==='launchWish'){const v=($('#wishInput')?.value||'').trim();if(!v){$('#gameHud').textContent='先写下一句愿望，再发射烟花！';return;}$('#gameHud').textContent=`愿望已发射：${v}`;for(let i=0;i<5;i++)setTimeout(()=>{const c=$('#gameCanvas');if(c){const r=c.getBoundingClientRect();canvasTap(Math.random()*r.width,r.height*(.2+Math.random()*.45),r.width,r.height);}},i*160);discover('wish','🌠 愿望已经乘着烟花出发！');}
+ if(action==='cabinGift'){ $('#cabinHint').textContent='🎁 礼物打开了！里面是一张金色卡片：陈霄牛逼！';fireworks(8);discover('cabin','🎅 圣诞老人送出神秘礼物！');}
+ if(action==='startCoins'){gameScore=0;gameLeft=20;gameActive=true;const c=$('#gameCanvas');const spawn=()=>{if(!c||!gameActive)return;gameState.coins.push({x:20+Math.random()*(c.clientWidth-40),y:40+Math.random()*(c.clientHeight-80)});if(gameState.coins.length>5)gameState.coins.shift();c._draw(c.clientWidth,c.clientHeight);};spawn();gameTimer=setInterval(()=>{gameLeft--;$('#gameHud').textContent=`金币 ${gameScore}　剩余 ${gameLeft} 秒`;spawn();if(gameLeft<=0){stopGame();$('#gameHud').textContent=`挑战结束！收集 ${gameScore} 枚金币！`;if(gameScore>0)discover('arcade','🪙 金币挑战完成！');}},1000);}
+ if(action==='unlockSecret'){const v=($('#secretCode')?.value||'').replace(/\s/g,'').toLowerCase();if(v==='陈霄牛逼'||v==='chenxiao'||v==='cxnb'){$('#secretFeedback').innerHTML='✨ 密室开启！<br><strong>金色圣诞树觉醒！陈霄牛逼！</strong>';$('.locked-tree').classList.add('awaken');fireworks(16);discover('secret','✨ 隐藏彩蛋解锁成功！');}else $('#secretFeedback').textContent='口令不正确，再试试：陈霄牛逼';}
+}
+advBody.addEventListener('click',e=>{const a=e.target.closest('[data-action="dig"]');if(!a||gameMode!=='treasure')return;const i=Number(a.dataset.index);if(a.classList.contains('dug'))return;a.classList.add('dug');gameState.opened++;if(treasureSet.has(i)){gameState.found++;a.innerHTML='<span>🎁</span><small>找到宝藏！</small>';a.classList.add('treasure-found');$('#gameHud').textContent='🎉 找到一份宝藏！';}else{a.innerHTML='<span>🪨</span><small>只有石头</small>';$('#gameHud').textContent='再找找，宝藏藏在别处！';}$('#treasureCount').textContent=`${gameState.found} / 5` ;$('#digCount').textContent=`${gameState.opened} / 12`;if(gameState.found===5){$('#gameHud').textContent='🎊 五份宝藏全部找到！陈霄牛逼！';discover('treasure','🎁 寻宝成功！五份礼物全部找到！');fireworks(10);}else if(gameState.opened===12)$('#gameHud').textContent=`地图挖完啦，找到 ${gameState.found} / 5 份宝藏。`;
+});
+
 </script>
 </body>
 </html>
