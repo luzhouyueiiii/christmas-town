@@ -74,6 +74,13 @@ button.alt{background:#51f5bd;border-bottom-color:#169d82}
 .hint{z-index:5;font-size:10px;color:#b8c9ff;margin-top:11px;text-align:center}
 .toast{position:absolute;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);opacity:0;pointer-events:none;background:#fff1a6;color:#1a1744;border:4px solid #ff4f87;box-shadow:6px 6px 0 #080d2b;padding:15px 17px;text-align:center;font-weight:bold;font-size:14px;max-width:85%;transition:.2s}
 .toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.mystery-overlay{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:18px;background:#080d2bdc}
+.mystery-overlay.show{display:flex}
+.mystery-card{width:min(92vw,370px);padding:17px 16px 20px;text-align:center;background:linear-gradient(180deg,#263b70,#17234e);border:4px solid #ffe66d;box-shadow:8px 8px 0 #080d2b,0 0 28px #75eaff66;color:#fff}
+.mystery-card h2{margin:0 0 8px;color:#fff1a6;font-size:19px;text-shadow:2px 2px #e83d7c}
+.mystery-card p{margin:8px 0 13px;color:#c8eaff;font-size:14px;line-height:1.6}
+.lebron-pixel{display:block;width:min(70vw,230px);height:auto;margin:0 auto;image-rendering:pixelated;filter:drop-shadow(4px 5px 0 #080d2b)}
+.mystery-close{margin-top:3px}
 .pixel-heart{position:absolute;z-index:9;font-size:22px;pointer-events:none;animation:heartUp 1s steps(5,end) forwards}
 @keyframes heartUp{to{transform:translateY(-110px) scale(1.6);opacity:0}}
 @media(max-height:680px){.header{margin:0 0 4px}.scene-art{height:48vh;min-height:280px}.subtitle{margin-top:5px}.controls{margin-top:5px}.hint{margin-top:6px}}\n@media(max-width:390px){.side-tree.left.small{left:10%}.side-tree.right.small{right:10%}.side-lamp.left{left:0}.side-lamp.right{right:0}.side-heart.left{left:8%}.side-heart.right{right:8%}}
@@ -111,9 +118,52 @@ button.alt{background:#51f5bd;border-bottom-color:#169d82}
     <button id="snowBtn" class="alt">❄ 雪花：开启</button>
     <button id="lightBtn">✦ 灯光：闪烁</button>
     <button id="wishBtn">🎁 圣诞祝福</button>
+    <button id="mysteryBtn">？神秘按钮</button>
   </div>
   <div class="hint">点一点圣诞树和礼物，收下像素世界的惊喜 ✨</div>
   <div class="toast" id="toast">MERRY CHRISTMAS!<br>♥ ♥</div>
+  <div class="mystery-overlay" id="secretEntry" role="dialog" aria-modal="true" aria-label="输入神秘暗号">
+    <div class="mystery-card">
+      <h2>✦ 输入神秘暗号 ✦</h2>
+      <p>输入正确暗号，解锁圣诞惊喜。</p>
+      <input id="secretCode" type="text" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="请输入暗号" aria-label="神秘暗号"
+        style="box-sizing:border-box;width:100%;padding:12px;border:3px solid #ffe66d;background:#101536;color:#fff;font:bold 18px 'Courier New',monospace;text-align:center;outline:none;margin:4px 0 12px;border-radius:0">
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button id="secretSubmit" type="button">解锁惊喜</button>
+        <button id="secretCancel" type="button" class="alt">取消</button>
+      </div>
+      <p id="secretError" style="display:none;color:#ff9bb8;margin-bottom:0">暗号不对哦，再试一次！</p>
+    </div>
+  </div>
+  <div class="mystery-overlay" id="mysteryOverlay" role="dialog" aria-modal="true" aria-label="神秘圣诞惊喜">
+    <div class="mystery-card">
+      <h2>★ 神秘嘉宾登场 ★</h2>
+      <svg class="lebron-pixel" viewBox="0 0 160 180" role="img" aria-label="戴着圣诞帽的勒布朗·詹姆斯像素画像">
+        <rect x="25" y="150" width="110" height="18" fill="#10183b"/>
+        <path d="M38 150V118H52V106H108V118H122V150Z" fill="#7d203e"/>
+        <path d="M53 112H107L119 150H41Z" fill="#f4c542"/>
+        <path d="M65 113H95L101 150H59Z" fill="#8c1d40"/>
+        <text x="80" y="143" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff1a6">23</text>
+        <rect x="57" y="88" width="46" height="28" fill="#75452f"/>
+        <rect x="50" y="49" width="60" height="48" fill="#75452f"/>
+        <rect x="44" y="61" width="8" height="23" fill="#75452f"/><rect x="108" y="61" width="8" height="23" fill="#75452f"/>
+        <path d="M51 54V43H61V36H99V43H109V54Z" fill="#30251f"/>
+        <rect x="62" y="67" width="10" height="5" fill="#17172b"/><rect x="89" y="67" width="10" height="5" fill="#17172b"/>
+        <rect x="75" y="79" width="10" height="5" fill="#43251f"/>
+        <path d="M62 86H98V95H89V100H71V95H62Z" fill="#231b20"/>
+        <path d="M43 47L48 22H112L117 47Z" fill="#f4f7ff"/>
+        <path d="M48 34L57 15H103L112 34Z" fill="#e83d58"/>
+        <path d="M57 15L72 7H101L111 15Z" fill="#e83d58"/>
+        <rect x="71" y="4" width="22" height="10" fill="#fff"/><rect x="42" y="40" width="76" height="10" fill="#fff"/>
+        <rect x="38" y="46" width="84" height="7" fill="#d9efff"/>
+        <rect x="25" y="155" width="110" height="7" fill="#51cfff"/>
+        <path d="M20 28L25 18L30 28L40 33L30 38L25 48L20 38L10 33Z" fill="#ffe66d"/>
+        <path d="M130 68L135 58L140 68L150 73L140 78L135 88L130 78L120 73Z" fill="#ff75a5"/>
+      </svg>
+      <p>勒布朗·詹姆斯祝你<br><strong style="color:#fff1a6;font-size:20px">圣诞快乐！</strong></p>
+      <button class="mystery-close" id="mysteryClose">收下祝福 ♥</button>
+    </div>
+  </div>
 </main>
 <script>
 const snow=document.getElementById('snow');
@@ -125,6 +175,20 @@ document.getElementById('lightBtn').onclick=()=>{lightsOn=!lightsOn;document.que
 const toast=document.getElementById('toast');let toastTimer;
 function showToast(msg){toast.innerHTML=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200)}
 document.getElementById('wishBtn').onclick=()=>showToast('🎄 MERRY CHRISTMAS!<br>♥ ♥');
+const mysteryOverlay=document.getElementById('mysteryOverlay');
+const secretEntry=document.getElementById('secretEntry');
+const secretCode=document.getElementById('secretCode');
+const secretError=document.getElementById('secretError');
+function closeSecretEntry(){secretEntry.classList.remove('show');secretCode.value='';secretError.style.display='none';}
+function unlockSecret(){if(secretCode.value.trim()==='1'){closeSecretEntry();mysteryOverlay.classList.add('show');}else{secretError.style.display='block';secretCode.focus();}}
+document.getElementById('mysteryBtn').addEventListener('click',()=>{secretEntry.classList.add('show');secretError.style.display='none';secretCode.value='';setTimeout(()=>secretCode.focus(),80);});
+document.getElementById('secretSubmit').addEventListener('click',unlockSecret);
+secretCode.addEventListener('keydown',e=>{if(e.key==='Enter')unlockSecret();});
+document.getElementById('secretCancel').addEventListener('click',closeSecretEntry);
+secretEntry.addEventListener('click',e=>{if(e.target===secretEntry)closeSecretEntry();});
+document.getElementById('mysteryClose').onclick=()=>mysteryOverlay.classList.remove('show');
+mysteryOverlay.addEventListener('click',e=>{if(e.target===mysteryOverlay)mysteryOverlay.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){mysteryOverlay.classList.remove('show');closeSecretEntry();}});
 document.getElementById('tree').addEventListener('click',e=>{if(e.target.closest('.gift'))return;showToast('✨ 叮！圣诞魔法已启动！<br>♥ ♥');const h=document.createElement('span');h.className='pixel-heart';h.textContent='♥';h.style.left=(e.clientX-10)+'px';h.style.top=(e.clientY-10)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),1100)});
 document.querySelectorAll('.gift').forEach(g=>g.addEventListener('click',e=>{e.stopPropagation();showToast('🎁 '+g.dataset.gift)}));
 </script>
