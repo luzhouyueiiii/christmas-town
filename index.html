@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#10143b">
+<title>陈霄牛逼！像素圣诞小镇</title>
+<style>
+:root{--ink:#11143b;--cream:#fff2a6;--pink:#ff4f87;--mint:#55f0bd;--cyan:#55d9ff}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ink);color:white;font-family:"Courier New",monospace;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:700 13px "Courier New",monospace;border:0;border-bottom:4px solid #b77d31;background:#ffe66d;color:#17143c;padding:10px 13px;min-height:42px;box-shadow:3px 3px 0 #070b25;touch-action:manipulation}
+button:active{transform:translate(2px,3px);border-bottom-width:1px;box-shadow:1px 1px 0 #070b25}
+button.alt{background:#5af0bf;border-bottom-color:#169879}
+button.pink{background:#ff77a6;border-bottom-color:#b42d68}
+.app{height:100svh;min-height:550px;display:flex;flex-direction:column;position:relative;overflow:hidden;background:linear-gradient(#141947 0%,#25265c 64%,#d5edff 64%,#a9d8f5 100%);isolation:isolate}
+.top{z-index:10;text-align:center;padding:calc(10px + env(safe-area-inset-top)) 12px 6px;text-shadow:3px 3px #e83d7c}
+.kicker{font-size:9px;letter-spacing:3px;color:#8fffe0}
+h1{margin:4px 0 2px;font-size:clamp(23px,7vw,34px);color:#fff1a6}
+.sub{font-size:10px;color:#d3dcff;letter-spacing:1px}
+.scene{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:pan-y}
+.sky-stars,.moon,.pixel-cloud,.mountain,.snowfield,.snowfall{pointer-events:none}.sky-stars{position:absolute;inset:0 0 34% 0;background-image:radial-gradient(#fff 1.5px,transparent 2px),radial-gradient(#ffe66d 1px,transparent 2px);background-size:71px 69px,103px 97px;background-position:10px 12px,33px 20px;animation:twinkle 2s steps(2,end) infinite alternate}
+@keyframes twinkle{to{opacity:.45}}
+.moon{position:absolute;right:12%;top:7%;width:38px;height:38px;background:#ffe66d;box-shadow:0 0 0 7px #ffe66d22,0 0 30px #ffe66d99;clip-path:polygon(25% 0,100% 0,100% 75%,75% 75%,75% 100%,0 100%,0 25%,25% 25%)}
+.mountain{position:absolute;bottom:35%;width:0;height:0;border-left:100px solid transparent;border-right:100px solid transparent;border-bottom:125px solid #34366e;opacity:.9}
+.mountain.m1{left:-70px}.mountain.m2{right:-65px;border-bottom-color:#41447e}
+.snowfield{position:absolute;bottom:0;left:0;width:100%;height:36%;background:repeating-linear-gradient(90deg,#effaff 0 22px,#d8f1ff 22px 44px);border-top:6px solid #fff;box-shadow:inset 0 8px #c0e7ff}
+.snowfall{position:absolute;inset:0;pointer-events:none;z-index:8;overflow:hidden}
+.flake{position:absolute;top:-18px;color:#fff;text-shadow:0 0 6px #9beaff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(24px,110vh) rotate(300deg)}}
+.pixel-cloud{position:absolute;top:19%;left:-20%;width:70px;height:19px;background:#8d9dd7;box-shadow:13px -10px #8d9dd7,35px -8px #8d9dd7,48px 0 #8d9dd7;opacity:.55;animation:cloud 28s linear infinite}
+@keyframes cloud{to{left:120%}}
+.building{pointer-events:auto;position:absolute;touch-action:manipulation;bottom:34%;cursor:pointer;filter:drop-shadow(4px 5px 0 #17183f);z-index:3;transition:transform .15s}
+.building:active,.tree-hit:active,.character:active{transform:translateY(-5px)}
+.house{left:4%;width:94px;height:82px;background:#e95d78;border:5px solid #702e64}
+.house:before{content:"";position:absolute;left:-11px;top:-35px;width:0;height:0;border-left:52px solid transparent;border-right:52px solid transparent;border-bottom:40px solid #ffe66d;filter:drop-shadow(0 -4px #fff)}
+.house .door{position:absolute;bottom:0;left:33px;width:23px;height:39px;background:#79417a;border:4px solid #ffd47a}
+.house .window{position:absolute;top:18px;width:19px;height:19px;background:#fff19b;border:4px solid #a43d70;box-shadow:0 0 12px #ffe66d}
+.house .w1{left:7px}.house .w2{right:7px}
+.shop{right:3%;width:100px;height:73px;background:#48b9a0;border:5px solid #175c69}
+.shop:before{content:"";position:absolute;left:-7px;top:-27px;width:100px;height:27px;background:repeating-linear-gradient(90deg,#ff638b 0 16px,#fff1a6 16px 32px);border:4px solid #175c69}
+.shop:after{content:"礼物屋";position:absolute;top:12px;left:18px;color:#fff1a6;font-weight:bold;font-size:12px;text-shadow:2px 2px #175c69}
+.shop .door{position:absolute;bottom:0;left:37px;width:24px;height:36px;background:#276a78;border:4px solid #fff1a6}
+.lamp{position:absolute;bottom:34%;left:27%;width:8px;height:92px;background:#34365d;z-index:2}
+.lamp:before{content:"";position:absolute;top:-8px;left:-13px;width:32px;height:20px;background:#ffe66d;border:4px solid #fff5a5;box-shadow:0 0 18px #ffe66d;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.lamp:after{content:"";position:absolute;bottom:0;left:-7px;width:22px;height:7px;background:#34365d}
+.tree-hit{pointer-events:auto;position:absolute;touch-action:manipulation;bottom:34%;left:50%;transform:translateX(-50%);width:150px;height:220px;z-index:4;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;filter:drop-shadow(4px 5px 0 #172044)}
+.tree-hit:active{transform:translateX(-50%) translateY(-5px)}
+.tree-star{font-size:32px;line-height:1;color:#ffe66d;text-shadow:0 0 8px #fff,0 0 20px #ffe66d;animation:blink .65s steps(2,end) infinite}
+@keyframes blink{50%{filter:brightness(1.8);transform:scale(1.15)}}
+.leaf{height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid var(--c);margin-top:-3px}
+.l1{--w:34px;--h:48px;--c:#54f0ae}.l2{--w:54px;--h:57px;--c:#27ce91}.l3{--w:76px;--h:62px;--c:#159b75}.l4{--w:95px;--h:60px;--c:#087858}
+.trunk{width:24px;height:27px;background:repeating-linear-gradient(90deg,#9a5239 0 8px,#d47b49 8px 14px);border:3px solid #61334b}
+.bauble{position:absolute;width:12px;height:12px;border:3px solid #fff8;z-index:5;box-shadow:0 0 8px currentColor;animation:blink 1s steps(2,end) infinite}
+.b1{top:43%;left:32%;background:#ff5489}.b2{top:57%;right:28%;background:#ffe66d;animation-delay:.3s}.b3{top:71%;left:42%;background:#55d9ff;animation-delay:.6s}
+.character{pointer-events:auto;position:absolute;touch-action:manipulation;z-index:6;cursor:pointer;image-rendering:pixelated;transition:transform .15s}
+.snowman{left:17%;bottom:34%;width:43px;height:64px}
+.snowman .body{position:absolute;bottom:0;left:3px;width:38px;height:38px;border-radius:0;background:#fff;border:4px solid #8bbce2;box-shadow:inset -6px -5px #c3e8ff}
+.snowman .head{position:absolute;top:0;left:8px;width:28px;height:27px;background:#fff;border:4px solid #8bbce2;box-shadow:inset -4px -3px #c3e8ff}
+.snowman .head:before{content:"";position:absolute;left:6px;top:9px;width:4px;height:4px;background:#18204c;box-shadow:10px 0 #18204c,5px 7px #ff9b35,0 15px #ff4f87,10px 15px #ff4f87}
+.snowman .hat{position:absolute;z-index:2;top:-8px;left:5px;width:32px;height:10px;background:#ff4f87;border:3px solid #8a326c;box-shadow:0 -9px 0 -2px #ff4f87}
+.santa{right:20%;bottom:34%;width:44px;height:75px;animation:santaWalk 2.8s ease-in-out infinite}
+@keyframes santaWalk{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.santa .head{position:absolute;top:0;left:8px;width:28px;height:27px;background:#ffd1a8;border:4px solid #8c4261}
+.santa .head:before{content:"";position:absolute;top:9px;left:5px;width:4px;height:4px;background:#18204c;box-shadow:10px 0 #18204c}
+.santa .beard{position:absolute;top:19px;left:6px;width:32px;height:17px;background:#fff;border:3px solid #b8c9e8;clip-path:polygon(0 0,100% 0,85% 75%,50% 100%,15% 75%)}
+.santa .hat{position:absolute;top:-9px;left:5px;width:32px;height:12px;background:#ff4f87;border:3px solid #8c4261}
+.santa .hat:after{content:"";position:absolute;right:-8px;top:-5px;width:8px;height:8px;background:#fff;border-radius:0}
+.santa .coat{position:absolute;bottom:0;left:5px;width:34px;height:36px;background:#ed3e6b;border:4px solid #8c315b;box-shadow:inset 12px 0 #fff,inset 16px 0 #ed3e6b}
+.gifts{pointer-events:auto;position:absolute;bottom:34%;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:7}
+.gift{pointer-events:auto;width:29px;touch-action:manipulation;height:27px;border:3px solid #fff8;box-shadow:3px 3px #172044;cursor:pointer;position:relative;animation:giftHop 1.3s steps(2,end) infinite}
+.gift:before{content:"";position:absolute;left:10px;top:-3px;width:5px;height:27px;background:#ffe66d}
+.gift:after{content:"";position:absolute;left:4px;top:-9px;width:13px;height:7px;border:3px solid #ffe66d}
+.gift.g1{background:#ff4f87}.gift.g2{background:#55d9ff;animation-delay:.3s}.gift.g3{background:#a66bff;animation-delay:.6s}
+@keyframes giftHop{50%{transform:translateY(-6px)}}
+.firework{position:absolute;z-index:9;pointer-events:none;font-size:22px;animation:boom 1s ease-out forwards}
+@keyframes boom{0%{opacity:0;transform:scale(.2)}20%{opacity:1}100%{opacity:0;transform:scale(2.8) translateY(-35px)}}
+.panel{z-index:12;background:#171a49;border-top:4px solid #6b73bd;padding:9px 10px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -5px 0 #0b1034}
+.panel-title{font-size:10px;color:#9fffe0;text-align:center;letter-spacing:2px;margin-bottom:8px}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.actions button{padding:8px 3px;font-size:11px;min-width:0}
+.toast{position:absolute;z-index:20;left:50%;top:43%;transform:translate(-50%,-50%) scale(.85);opacity:0;pointer-events:none;background:#fff1a6;color:#17143c;border:4px solid #ff4f87;box-shadow:6px 6px #070b25;padding:14px 16px;text-align:center;font-weight:bold;font-size:14px;line-height:1.6;min-width:190px;max-width:86%;transition:.18s}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.hud{position:absolute;z-index:11;left:9px;top:8px;font-size:9px;color:#e4eaff;background:#11143bcc;padding:6px 8px;border:2px solid #737bc0}
+@media(max-height:680px){.top{padding-top:5px}.scene{min-height:0}.tree-hit{height:190px;transform:translateX(-50%) scale(.85);transform-origin:bottom center}.snowman,.santa{transform:scale(.85);transform-origin:bottom center}.building{transform:scale(.85);transform-origin:bottom left}.shop{transform-origin:bottom right}.panel{padding-top:6px}.actions button{min-height:38px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><div class="kicker">★ 8-BIT CHRISTMAS ADVENTURE ★</div><h1>陈霄牛逼！</h1><div class="sub">欢迎来到像素圣诞小镇 · 2026</div></header>
+  <main class="scene" id="scene">
+    <div class="sky-stars"></div><div class="moon"></div><div class="pixel-cloud"></div>
+    <div class="mountain m1"></div><div class="mountain m2"></div>
+    <div class="snowfield"></div>
+    <div class="hud" id="hud">探索进度：0 / 6</div>
+    <div class="building house" data-name="暖暖小屋"><i class="window w1"></i><i class="window w2"></i><i class="door"></i></div>
+    <div class="building shop" data-name="圣诞礼物屋"><i class="door"></i></div>
+    <div class="lamp"></div>
+    <div class="tree-hit" id="tree">
+      <div class="tree-star">★</div><div class="leaf l1"></div><div class="leaf l2"></div><div class="leaf l3"></div><div class="leaf l4"></div>
+      <i class="bauble b1"></i><i class="bauble b2"></i><i class="bauble b3"></i><div class="trunk"></div>
+    </div>
+    <div class="character snowman" data-name="雪人"><div class="hat"></div><div class="head"></div><div class="body"></div></div>
+    <div class="character santa" data-name="圣诞老人"><div class="hat"></div><div class="head"></div><div class="beard"></div><div class="coat"></div></div>
+    <div class="gifts"><div class="gift g1" data-gift="陈霄牛逼！愿你一路开挂！"></div><div class="gift g2" data-gift="陈霄牛逼！好运暴击！"></div><div class="gift g3" data-gift="陈霄牛逼！快乐值拉满！"></div></div>
+    <div class="snowfall" id="snowfall"></div>
+    <div class="toast" id="toast"></div>
+  </main>
+  <footer class="panel">
+    <div class="panel-title">✦ 轻点角色、建筑和礼物探索小镇 · 微信内如无响应请用 Safari 打开 ✦</div>
+    <div class="actions">
+      <button id="fireBtn">🎆 放烟花</button>
+      <button class="alt" id="snowBtn">❄ 暴雪模式</button>
+      <button class="pink" id="wishBtn">🎁 许个愿</button>
+      <button id="musicBtn">♫ 音效：关</button>
+    </div>
+  </footer>
+</div>
+<script>
+const $=s=>document.querySelector(s), scene=$('#scene'), toast=$('#toast');
+let found=new Set(),snowOn=true,musicOn=false,audioCtx=null,toastTimer;
+function say(msg){toast.innerHTML=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2300)}
+function updateHud(){ $('#hud').textContent=`探索进度：${found.size} / 6`; }
+function discover(id,msg){if(!found.has(id)){found.add(id);updateHud()}say(msg)}
+function makeSnow(count){const box=$('#snowfall');box.innerHTML='';for(let i=0;i<count;i++){let f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'✦';f.style.left=Math.random()*100+'%';f.style.opacity=.35+Math.random()*.65;f.style.fontSize=(8+Math.random()*11)+'px';f.style.animationDuration=(4+Math.random()*7)+'s';f.style.animationDelay=(-Math.random()*10)+'s';box.appendChild(f)}}
+makeSnow(36);
+function handleSceneTap(target){
+  if(!target || !target.closest) return false;
+  const gift=target.closest('[data-gift]');
+  if(gift){
+    const gifts=Array.from(document.querySelectorAll('[data-gift]'));
+    const i=gifts.indexOf(gift);
+    discover('gift'+i,'🎁 '+gift.dataset.gift);
+    spark(gift);
+    return true;
+  }
+  const named=target.closest('[data-name]');
+  if(named){
+    const n=named.dataset.name;
+    const msgs={
+      '暖暖小屋':'🏠 欢迎来到暖暖小屋！<br>屋里有热可可和壁炉。',
+      '圣诞礼物屋':'🎀 欢迎光临礼物屋！<br>今天所有礼物都写着：陈霄牛逼！',
+      '雪人':'⛄ 雪人说：陈霄牛逼！<br>祝你这个冬天不怕冷，快乐不打烊！',
+      '圣诞老人':'🎅 圣诞老人送来特别祝福：<br>陈霄牛逼！梦想全部实现！'
+    };
+    discover(n,msgs[n]||'陈霄牛逼！');
+    spark(named);
+    return true;
+  }
+  if(target.closest('#tree')){
+    discover('tree','🎄 圣诞树的魔法亮起来了！<br><big>陈霄牛逼！</big><br>愿你永远闪闪发光！');
+    fireworks(3);
+    return true;
+  }
+  return false;
+}
+
+// iOS WeChat WebView compatibility:
+// - touchend handles direct finger taps (including older WebKit versions)
+// - click remains as keyboard/accessibility and browser fallback
+// - a short guard prevents the synthetic click after touchend from firing twice.
+let lastSceneActionAt=0;
+function dispatchSceneAction(e){
+  const now=Date.now();
+  if(now-lastSceneActionAt<550) return;
+  if(handleSceneTap(e.target)) lastSceneActionAt=now;
+}
+scene.addEventListener('touchend',dispatchSceneAction,{passive:true});
+scene.addEventListener('pointerup',dispatchSceneAction,{passive:true});
+scene.addEventListener('click',dispatchSceneAction,false);
+function spark(el){let r=el.getBoundingClientRect();for(let i=0;i<5;i++){let s=document.createElement('span');s.className='firework';s.textContent=['✦','★','♥'][i%3];s.style.left=(r.left+r.width/2+(Math.random()-.5)*60)+'px';s.style.top=(r.top+r.height/2+(Math.random()-.5)*40)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1050)}}
+function fireworks(n=5){for(let i=0;i<n;i++){setTimeout(()=>{let f=document.createElement('span');f.className='firework';f.textContent=['🎆','✦','✺','★'][Math.floor(Math.random()*4)];f.style.left=(8+Math.random()*84)+'vw';f.style.top=(12+Math.random()*38)+'vh';f.style.fontSize=(24+Math.random()*20)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1100)},i*180)}}
+$('#fireBtn').onclick=()=>{fireworks(9);say('🎆 烟花秀开始！<br>陈霄牛逼！全场最闪耀！')};
+$('#snowBtn').onclick=()=>{snowOn=!snowOn;$('#snowfall').style.display=snowOn?'block':'none';$('#snowBtn').textContent=snowOn?'❄ 暴雪模式':'❄ 停止下雪';if(snowOn)makeSnow(75)};
+$('#wishBtn').onclick=()=>say('🌠 许愿成功！<br><big>陈霄牛逼！</big><br>愿所有好事都发生！');
+$('#musicBtn').onclick=()=>{musicOn=!musicOn;$('#musicBtn').textContent='♫ 音效：'+(musicOn?'开':'关');if(musicOn){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();playTune()}catch(e){say('当前浏览器不支持音效，但小镇探险照常运行！')}}};
+function playTune(){if(!musicOn||!audioCtx)return;let notes=[659,784,880,784,659,523,587,659];let start=audioCtx.currentTime;notes.forEach((hz,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='square';o.frequency.value=hz;g.gain.setValueAtTime(.0001,start+i*.22);g.gain.exponentialRampToValueAtTime(.035,start+i*.22+.02);g.gain.exponentialRampToValueAtTime(.0001,start+i*.22+.19);o.connect(g);g.connect(audioCtx.destination);o.start(start+i*.22);o.stop(start+i*.22+.2)});setTimeout(()=>{if(musicOn)playTune()},1900)}
+// A gentle opening celebration
+setTimeout(()=>say('🎄 欢迎来到像素圣诞小镇！<br>四处点一点，收集惊喜吧！'),550);
+</script>
+</body>
+</html>
